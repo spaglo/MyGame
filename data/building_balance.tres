@@ -1,0 +1,89 @@
+[gd_resource type="Resource" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://data/rules.gd" id="1"]
+[ext_resource type="Script" path="res://data/building_balance.gd" id="2"]
+
+[sub_resource type="Resource" id="Farm"]
+script = ExtResource("2")
+title = "Ферма"
+wood = 20
+food = 0
+role = "farmer"
+profession = "Фермеры"
+slots = 2
+yield_food = 2.8
+
+[sub_resource type="Resource" id="Lodge"]
+script = ExtResource("2")
+title = "Домик лесоруба"
+wood = 15
+food = 5
+role = "lumberjack"
+profession = "Лесорубы"
+slots = 2
+yield_wood = 2.2
+scouting = 1.5
+
+[sub_resource type="Resource" id="Barracks"]
+script = ExtResource("2")
+title = "Казарма"
+wood = 30
+food = 10
+role = "warrior"
+profession = "Воины"
+slots = 3
+defense = 8
+scouting = 2.0
+
+[resource]
+script = ExtResource("1")
+grid_size = 16
+radius = 3
+tick_seconds = 2.0
+ticks_per_day = 5
+days = 12
+starting_food = 45
+starting_wood = 65
+population = 6
+castle_hp = 300
+buildings = {
+"farm": SubResource("Farm"),
+"lodge": SubResource("Lodge"),
+"barracks": SubResource("Barracks")
+}
+ration = 0.8
+hunger_grace = 3
+repair_cost = 18
+repair_hp = 45
+salvage_rate = 0.4
+timber_bonus = 1.25
+forest_cost = 1.5
+cover = 1.25
+scout_food = 3
+hypotheses = PackedStringArray("Культ", "Хищник", "Некромант", "Заражение")
+clues = Array[Dictionary]([{
+"title": "Увядшая хвоя и туман",
+"description": "В тумане на опушке хвоя почернела за одну ночь.",
+"candidates": ["Культ", "Некромант", "Заражение"]
+}, {
+"title": "Разрытые могилы",
+"description": "На старом погосте нет тел. Землю разрыли изнутри.",
+"candidates": ["Культ", "Некромант", "Хищник"]
+}, {
+"title": "Пропавший патруль",
+"description": "У брода остались целые доспехи. Ни следа крови.",
+"candidates": ["Некромант", "Заражение"]
+}, {
+"title": "Руны костяного алтаря",
+"description": "За оврагом идёт ритуал. Знаки на костях пульсируют.",
+"candidates": ["Культ", "Некромант"]
+}])
+growth = 1.6
+raid_threshold = 40.0
+group_damage = 25
+initial_groups = 5
+reinforcement = 2
+corruption_interval = 5
+corruption_damage = 2
+ward_wood = 24
+ward_defense = 10

@@ -1,0 +1,146 @@
+extends Node
+
+const Game = preload("res://sim/game.gd")
+
+@onready var forest = $Forest
+@onready var hud = $Overlay/HUD
+var game: Game
+var elapsed := 0.0
+
+
+func _ready() -> void:
+	hud.action.connect(_action)
+	forest.clicked.connect(_click_map)
+	forest.cancelled.connect(_cancel)
+	_restart()
+
+
+func _restart() -> void:
+	game = Game.new()
+	elapsed = 0.0
+	forest.setup(game)
+	hud.game = game
+	hud.paused = true
+	hud.speed = 1
+	hud.fraction = 0.0
+	forest.fraction = 0.0
+	hud.notice = ""
+	hud.overlay = ""
+	_select("")
+
+
+func _process(delta: float) -> void:
+	if hud.paused or hud.overlay != "" or game.result != "":
+		return
+	elapsed += delta * hud.speed
+	while elapsed >= game.rules.tick_seconds and game.result == "":
+		elapsed -= game.rules.tick_seconds
+		var previous: String = game.log.front()
+		var raids := game.raids
+		game.step()
+		if game.raids != raids:
+			forest.raid_flash = 1.0
+		if game.result != "":
+			hud.overlay = "end"
+			hud.notice = ""
+			_select("")
+		elif previous != game.log.front():
+			hud.message(game.log.front(), game.hunger > 0 or game.raids != raids)
+		forest.refresh()
+	hud.fraction = elapsed / game.rules.tick_seconds
+	forest.fraction = hud.fraction
+	hud.queue_redraw()
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event.pressed or event.echo or game.result != "":
+		return
+	match event.keycode:
+		KEY_ESCAPE: _cancel()
+		KEY_TAB: _action("cancel" if hud.overlay != "" else "dossier")
+		KEY_F1: _action("cancel" if hud.overlay != "" else "help")
+		_:
+			if hud.overlay != "":
+				return
+			match event.keycode:
+				KEY_SPACE: _action("pause")
+				KEY_1: _action("build_farm")
+				KEY_2: _action("build_lodge")
+				KEY_3: _action("build_barracks")
+				KEY_HOME: _action("home")
+				_: return
+	get_viewport().set_input_as_handled()
+
+
+func _select(kind: String) -> void:
+	forest.selected = kind
+	hud.selected = kind
+	forest.refresh()
+	hud.queue_redraw()
+
+
+func _cancel() -> void:
+	if game.result == "":
+		hud.overlay = ""
+		hud.notice = ""
+		_select("")
+
+
+func _click_map(cell: Vector2i) -> void:
+	if hud.overlay != "" or game.result != "":
+		return
+	if hud.selected != "":
+		var error := game.build(hud.selected, cell)
+		if error.is_empty():
+			_select("")
+			hud.message(game.log.front())
+		else:
+			hud.message(error, true)
+	elif game.buildings.has(cell):
+		hud.inspected = cell
+		hud.overlay = "building"
+		hud.notice = ""
+		hud.queue_redraw()
+	elif game.in_city(cell):
+		hud.message("Сначала выберите постройку внизу.")
+	else:
+		hud.message("Для вылазки откройте досье угроз.")
+
+
+func _action(id: String) -> void:
+	if game.result != "" and id != "restart":
+		return
+	var error := ""
+	hud.notice = ""
+	match id:
+		"restart": _restart()
+		"cancel": _cancel()
+		"pause": hud.paused = not hud.paused
+		"speed": hud.speed = 2 if hud.speed == 1 else 1
+		"home": forest.recall()
+		"zoom_in", "zoom_out":
+			var factor := 1.125 if id == "zoom_in" else 1.0 / 1.125
+			forest.camera.zoom = Vector2.ONE * clampf(forest.camera.zoom.x * factor, 1.25, 4)
+		"help", "dossier":
+			_select("")
+			hud.overlay = "help" if id == "help" else "dossier"
+		"scout_warrior", "scout_lumberjack", "repair", "counter", "demolish":
+			match id:
+				"repair": error = game.repair()
+				"counter": error = game.counter()
+				"demolish": error = game.demolish(hud.inspected)
+				_: error = game.scout(id.trim_prefix("scout_"))
+			if error.is_empty():
+				hud.overlay = ""
+				_select("")
+				hud.message(game.log.front())
+		_:
+			if id.begins_with("build_"):
+				var kind := id.trim_prefix("build_")
+				_select(kind if hud.selected != kind else "")
+			elif id.begins_with("inc_") or id.begins_with("dec_"):
+				var delta := 1 if id.begins_with("inc_") else -1
+				error = game.assign(id.substr(4), delta)
+	if error != "":
+		hud.message(error, true)
+	hud.queue_redraw()

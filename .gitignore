@@ -13,3 +13,9 @@ desktop.ini
 *.log
 tmp/
 temp/
+
+# Godot
+.godot/
+build/
+*.tmp
+__pycache__/
