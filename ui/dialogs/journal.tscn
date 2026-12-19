@@ -1,0 +1,134 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Theme" path="res://ui/frontier.tres" id="1_frontier"]
+
+[node name="Journal" type="Panel"]
+custom_minimum_size = Vector2(790, 644)
+offset_right = 790
+offset_bottom = 644
+theme = ExtResource("1_frontier")
+texture_filter = 1
+theme_type_variation = &"AccentPanel"
+
+[node name="Title" type="Label" parent="."]
+offset_left = 32
+offset_top = 12
+offset_right = 652
+offset_bottom = 67
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_colors/font_color = Color(0.9608, 0.8039, 0.4784, 1)
+theme_override_font_sizes/font_size = 34
+text = "Городская летопись"
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="."]
+offset_left = 720
+offset_top = 22
+offset_right = 762
+offset_bottom = 64
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+text = "×"
+metadata/action = "cancel"
+
+[node name="Rule" type="ColorRect" parent="."]
+offset_left = 32
+offset_top = 73
+offset_right = 757
+offset_bottom = 74
+mouse_filter = 2
+color = Color(0.3216, 0.3922, 0.3608, 1)
+
+[node name="Arrivals" type="Label" parent="."]
+offset_left = 32
+offset_top = 83
+offset_right = 762
+offset_bottom = 115
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_colors/font_color = Color(0.9608, 0.8039, 0.4784, 1)
+theme_override_font_sizes/font_size = 22
+text = "Поселенцы"
+vertical_alignment = 1
+
+[node name="Capacity" type="Label" parent="."]
+offset_left = 32
+offset_top = 120
+offset_right = 762
+offset_bottom = 148
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "Население"
+vertical_alignment = 1
+
+[node name="Supply" type="Label" parent="."]
+offset_left = 32
+offset_top = 149
+offset_right = 762
+offset_bottom = 177
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+theme_override_font_sizes/font_size = 16
+text = "Запасы"
+vertical_alignment = 1
+
+[node name="Guard" type="Label" parent="."]
+offset_left = 32
+offset_top = 181
+offset_right = 762
+offset_bottom = 211
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_colors/font_color = Color(0.9608, 0.8039, 0.4784, 1)
+theme_override_font_sizes/font_size = 22
+text = "У ворот"
+vertical_alignment = 1
+
+[node name="Enemies" type="Label" parent="."]
+offset_left = 32
+offset_top = 216
+offset_right = 762
+offset_bottom = 244
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "Гарнизон"
+vertical_alignment = 1
+
+[node name="Rule2" type="ColorRect" parent="."]
+offset_left = 32
+offset_top = 260
+offset_right = 757
+offset_bottom = 261
+mouse_filter = 2
+color = Color(0.3216, 0.3922, 0.3608, 1)
+
+[node name="History" type="Label" parent="."]
+offset_left = 32
+offset_top = 271
+offset_right = 762
+offset_bottom = 303
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_colors/font_color = Color(0.9608, 0.8039, 0.4784, 1)
+theme_override_font_sizes/font_size = 22
+text = "Последние события"
+vertical_alignment = 1
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+offset_left = 32
+offset_top = 313
+offset_right = 760
+offset_bottom = 611
+horizontal_scroll_mode = 0
+
+[node name="Feed" type="Label" parent="Scroll"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "Сводка"
+vertical_alignment = 1
+size_flags_horizontal = 3
+autowrap_mode = 2
+theme_override_constants/line_spacing = 6

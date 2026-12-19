@@ -47,16 +47,17 @@ func _process(delta: float) -> void:
 	while elapsed >= game.rules.tick_seconds and game.result == "":
 		elapsed -= game.rules.tick_seconds
 		var previous: String = game.log.front()
-		var raids := game.raids
+		var before := Vector2i(game.hp, game.population)
+		var losses_before := game.losses
 		game.step()
-		if game.raids != raids:
-			forest.raid_flash = 1.0
 		if game.result != "":
 			hud.overlay = "end"
 			hud.message("")
 			_select("")
+		elif not game.alerts.is_empty():
+			hud.message("\n".join(game.alerts), game.losses > losses_before)
 		elif previous != game.log.front():
-			hud.message(game.log.front(), game.hunger > 0 or game.raids != raids)
+			hud.message(game.log.front(), game.hunger > 0 or game.hp < before.x or game.population < before.y)
 		forest.refresh()
 		hud.refresh()
 	forest.fraction = elapsed / game.rules.tick_seconds
@@ -75,6 +76,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	match event.keycode:
 		KEY_ESCAPE: _cancel()
 		KEY_TAB: _action("cancel" if hud.overlay != "" else "dossier")
+		KEY_J: _action("cancel" if hud.overlay != "" else "journal")
 		KEY_F1: _action("cancel" if hud.overlay != "" else "help")
 		_:
 			if hud.overlay != "":
@@ -84,6 +86,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 				KEY_1: _action("build_farm")
 				KEY_2: _action("build_lodge")
 				KEY_3: _action("build_barracks")
+				KEY_4: _action("build_hunting_lodge")
 				KEY_HOME: _action("home")
 				_: return
 	get_viewport().set_input_as_handled()
@@ -138,10 +141,10 @@ func _action(id: String) -> void:
 		"zoom_in", "zoom_out":
 			var factor := 1.125 if id == "zoom_in" else 1.0 / 1.125
 			forest.camera.zoom = Vector2.ONE * clampf(forest.camera.zoom.x * factor, 1.25, 4)
-		"help", "dossier":
+		"help", "dossier", "journal":
 			_select("")
-			hud.overlay = "help" if id == "help" else "dossier"
-		"scout_warrior", "scout_lumberjack", "repair", "counter", "demolish":
+			hud.overlay = id
+		"scout_warrior", "scout_lumberjack", "scout_hunter", "repair", "counter", "demolish":
 			match id:
 				"repair": error = game.repair()
 				"counter": error = game.counter()

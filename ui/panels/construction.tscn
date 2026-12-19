@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Theme" path="res://ui/frontier.tres" id="1_frontier"]
 [ext_resource type="Texture2D" path="res://art/buildings/farm.png" id="2_farm"]
@@ -6,12 +6,13 @@
 [ext_resource type="Texture2D" path="res://art/buildings/lodge.png" id="4_lodge"]
 [ext_resource type="Texture2D" path="res://art/icons/food.png" id="5_food"]
 [ext_resource type="Texture2D" path="res://art/buildings/barracks.png" id="6_barracks"]
+[ext_resource type="Texture2D" path="res://art/buildings/hunting_lodge.png" id="7_hunting_lodge"]
 
 [node name="Construction" type="Panel"]
 offset_left = 0
 offset_top = 0
 offset_right = 679
-offset_bottom = 179
+offset_bottom = 210
 theme = ExtResource("1_frontier")
 texture_filter = 1
 theme_type_variation = &"AccentPanel"
@@ -41,227 +42,317 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="Farm" type="Button" parent="."]
-offset_left = 16
-offset_top = 53
-offset_right = 225
-offset_bottom = 162
+offset_left = 15
+offset_top = 48
+offset_right = 171
+offset_bottom = 194
 focus_mode = 0
 mouse_default_cursor_shape = 2
 metadata/action = "build_farm"
 toggle_mode = true
+tooltip_text = "Два фермера обеспечат стартовый город едой."
 
 [node name="Art" type="TextureRect" parent="Farm"]
-offset_left = -4
-offset_top = -5
-offset_right = 92
-offset_bottom = 99
+offset_left = 34
+offset_top = -9
+offset_right = 122
+offset_bottom = 87
 mouse_filter = 2
 texture = ExtResource("2_farm")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Title" type="Label" parent="Farm"]
-offset_left = 87
-offset_top = 10
-offset_right = 207
-offset_bottom = 41
-mouse_filter = 2
-theme_type_variation = &"DisplayLabel"
-theme_override_font_sizes/font_size = 22
-text = "Ферма"
-vertical_alignment = 1
-
-[node name="Detail" type="Label" parent="Farm"]
-offset_left = 87
-offset_top = 36
-offset_right = 205
-offset_bottom = 62
+[node name="Key" type="Label" parent="Farm"]
+offset_left = 10
+offset_top = 4
+offset_right = 32
+offset_bottom = 26
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
 theme_override_font_sizes/font_size = 14
-text = "2 места"
+text = "1"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Farm"]
+offset_left = 1
+offset_top = 81
+offset_right = 155
+offset_bottom = 111
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 19
+text = "Ферма"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="WoodIcon" type="TextureRect" parent="Farm"]
-offset_left = 87
-offset_top = 69
-offset_right = 110
-offset_bottom = 92
+offset_left = 52
+offset_top = 114
+offset_right = 74
+offset_bottom = 136
 mouse_filter = 2
 texture = ExtResource("3_wood")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Wood" type="Label" parent="Farm"]
-offset_left = 112
-offset_top = 67
-offset_right = 142
-offset_bottom = 93
+offset_left = 78
+offset_top = 112
+offset_right = 108
+offset_bottom = 138
 mouse_filter = 2
 theme_override_font_sizes/font_size = 16
 text = "20"
 vertical_alignment = 1
 
 [node name="Lodge" type="Button" parent="."]
-offset_left = 235
-offset_top = 53
-offset_right = 444
-offset_bottom = 162
+offset_left = 179
+offset_top = 48
+offset_right = 335
+offset_bottom = 194
 focus_mode = 0
 mouse_default_cursor_shape = 2
 metadata/action = "build_lodge"
 toggle_mode = true
+tooltip_text = "Лесорубы приносят дерево и могут уходить в лес."
 
 [node name="Art" type="TextureRect" parent="Lodge"]
-offset_left = -4
-offset_top = -5
-offset_right = 92
-offset_bottom = 99
+offset_left = 34
+offset_top = -9
+offset_right = 122
+offset_bottom = 87
 mouse_filter = 2
 texture = ExtResource("4_lodge")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Title" type="Label" parent="Lodge"]
-offset_left = 87
-offset_top = 10
-offset_right = 207
-offset_bottom = 41
+[node name="Key" type="Label" parent="Lodge"]
+offset_left = 10
+offset_top = 4
+offset_right = 32
+offset_bottom = 26
 mouse_filter = 2
-theme_type_variation = &"DisplayLabel"
-theme_override_font_sizes/font_size = 22
-text = "Домик"
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+theme_override_font_sizes/font_size = 14
+text = "2"
 vertical_alignment = 1
 
-[node name="Detail" type="Label" parent="Lodge"]
-offset_left = 87
-offset_top = 36
-offset_right = 205
-offset_bottom = 62
+[node name="Title" type="Label" parent="Lodge"]
+offset_left = 1
+offset_top = 81
+offset_right = 155
+offset_bottom = 111
 mouse_filter = 2
 theme_type_variation = &"DisplayLabel"
-theme_override_font_sizes/font_size = 20
-text = "лесоруба"
+theme_override_font_sizes/font_size = 19
+text = "Домик лесоруба"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="WoodIcon" type="TextureRect" parent="Lodge"]
-offset_left = 87
-offset_top = 69
-offset_right = 110
-offset_bottom = 92
+offset_left = 26
+offset_top = 114
+offset_right = 48
+offset_bottom = 136
 mouse_filter = 2
 texture = ExtResource("3_wood")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Wood" type="Label" parent="Lodge"]
-offset_left = 112
-offset_top = 67
-offset_right = 142
-offset_bottom = 93
+offset_left = 51
+offset_top = 112
+offset_right = 81
+offset_bottom = 138
 mouse_filter = 2
 theme_override_font_sizes/font_size = 16
 text = "15"
 vertical_alignment = 1
 
 [node name="FoodIcon" type="TextureRect" parent="Lodge"]
-offset_left = 142
-offset_top = 69
-offset_right = 165
-offset_bottom = 92
+offset_left = 83
+offset_top = 114
+offset_right = 105
+offset_bottom = 136
 mouse_filter = 2
 texture = ExtResource("5_food")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Food" type="Label" parent="Lodge"]
-offset_left = 168
-offset_top = 67
-offset_right = 199
-offset_bottom = 93
+offset_left = 108
+offset_top = 112
+offset_right = 139
+offset_bottom = 138
 mouse_filter = 2
 theme_override_font_sizes/font_size = 16
 text = "5"
 vertical_alignment = 1
 
 [node name="Barracks" type="Button" parent="."]
-offset_left = 454
-offset_top = 53
-offset_right = 663
-offset_bottom = 162
+offset_left = 343
+offset_top = 48
+offset_right = 499
+offset_bottom = 194
 focus_mode = 0
 mouse_default_cursor_shape = 2
 metadata/action = "build_barracks"
 toggle_mode = true
+tooltip_text = "Воины встречают нежить на подступах к замку."
 
 [node name="Art" type="TextureRect" parent="Barracks"]
-offset_left = -4
-offset_top = -5
-offset_right = 92
-offset_bottom = 99
+offset_left = 34
+offset_top = -9
+offset_right = 122
+offset_bottom = 87
 mouse_filter = 2
 texture = ExtResource("6_barracks")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Title" type="Label" parent="Barracks"]
-offset_left = 87
-offset_top = 10
-offset_right = 207
-offset_bottom = 41
-mouse_filter = 2
-theme_type_variation = &"DisplayLabel"
-theme_override_font_sizes/font_size = 22
-text = "Казарма"
-vertical_alignment = 1
-
-[node name="Detail" type="Label" parent="Barracks"]
-offset_left = 87
-offset_top = 36
-offset_right = 205
-offset_bottom = 62
+[node name="Key" type="Label" parent="Barracks"]
+offset_left = 10
+offset_top = 4
+offset_right = 32
+offset_bottom = 26
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
 theme_override_font_sizes/font_size = 14
-text = "3 места"
+text = "3"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="Barracks"]
+offset_left = 1
+offset_top = 81
+offset_right = 155
+offset_bottom = 111
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 19
+text = "Казарма"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="WoodIcon" type="TextureRect" parent="Barracks"]
-offset_left = 87
-offset_top = 69
-offset_right = 110
-offset_bottom = 92
+offset_left = 26
+offset_top = 114
+offset_right = 48
+offset_bottom = 136
 mouse_filter = 2
 texture = ExtResource("3_wood")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Wood" type="Label" parent="Barracks"]
-offset_left = 112
-offset_top = 67
-offset_right = 142
-offset_bottom = 93
+offset_left = 51
+offset_top = 112
+offset_right = 81
+offset_bottom = 138
 mouse_filter = 2
 theme_override_font_sizes/font_size = 16
 text = "30"
 vertical_alignment = 1
 
 [node name="FoodIcon" type="TextureRect" parent="Barracks"]
-offset_left = 142
-offset_top = 69
-offset_right = 165
-offset_bottom = 92
+offset_left = 83
+offset_top = 114
+offset_right = 105
+offset_bottom = 136
 mouse_filter = 2
 texture = ExtResource("5_food")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="Food" type="Label" parent="Barracks"]
-offset_left = 168
-offset_top = 67
-offset_right = 199
-offset_bottom = 93
+offset_left = 108
+offset_top = 112
+offset_right = 139
+offset_bottom = 138
 mouse_filter = 2
 theme_override_font_sizes/font_size = 16
 text = "10"
+vertical_alignment = 1
+
+[node name="HuntingLodge" type="Button" parent="."]
+offset_left = 507
+offset_top = 48
+offset_right = 663
+offset_bottom = 194
+focus_mode = 0
+mouse_default_cursor_shape = 2
+metadata/action = "build_hunting_lodge"
+toggle_mode = true
+tooltip_text = "Назначьте охотника, чтобы проложить короткие тропы для разведчиков."
+
+[node name="Art" type="TextureRect" parent="HuntingLodge"]
+offset_left = 34
+offset_top = -9
+offset_right = 122
+offset_bottom = 87
+mouse_filter = 2
+texture = ExtResource("7_hunting_lodge")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Key" type="Label" parent="HuntingLodge"]
+offset_left = 10
+offset_top = 4
+offset_right = 32
+offset_bottom = 26
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+theme_override_font_sizes/font_size = 14
+text = "4"
+vertical_alignment = 1
+
+[node name="Title" type="Label" parent="HuntingLodge"]
+offset_left = 1
+offset_top = 81
+offset_right = 155
+offset_bottom = 111
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 18
+text = "Охотничий домик"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WoodIcon" type="TextureRect" parent="HuntingLodge"]
+offset_left = 26
+offset_top = 114
+offset_right = 48
+offset_bottom = 136
+mouse_filter = 2
+texture = ExtResource("3_wood")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Wood" type="Label" parent="HuntingLodge"]
+offset_left = 51
+offset_top = 112
+offset_right = 81
+offset_bottom = 138
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "18"
+vertical_alignment = 1
+
+[node name="FoodIcon" type="TextureRect" parent="HuntingLodge"]
+offset_left = 83
+offset_top = 114
+offset_right = 105
+offset_bottom = 136
+mouse_filter = 2
+texture = ExtResource("5_food")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Food" type="Label" parent="HuntingLodge"]
+offset_left = 108
+offset_top = 112
+offset_right = 139
+offset_bottom = 138
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "4"
 vertical_alignment = 1

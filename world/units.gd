@@ -4,7 +4,9 @@ const Game = preload("res://sim/game.gd")
 const SCENES := {
 	"farmer": preload("res://actors/units/farmer.tscn"),
 	"lumberjack": preload("res://actors/units/lumberjack.tscn"),
-	"warrior": preload("res://actors/units/warrior.tscn")
+	"warrior": preload("res://actors/units/warrior.tscn"),
+	"hunter": preload("res://actors/units/hunter.tscn"),
+	"undead": preload("res://actors/units/undead.tscn")
 }
 
 var scout_position := Vector2.ZERO
@@ -34,6 +36,12 @@ func _place(key: String, role: String, point: Vector2, used: Array) -> void:
 		actor.play(animation)
 
 
+func enemy_position(unit: Dictionary, ground: TileMapLayer, fraction: float) -> Vector2:
+	var here := ground.map_to_local(unit.path[unit.step])
+	var next := ground.map_to_local(unit.path[unit.step + 1])
+	return here.lerp(next, fraction).round()
+
+
 func update_positions(game: Game, structures: Dictionary, ground: TileMapLayer, fraction: float) -> void:
 	var used := []
 	var assigned := {}
@@ -54,7 +62,10 @@ func update_positions(game: Game, structures: Dictionary, ground: TileMapLayer, 
 	if not game.expedition.is_empty():
 		var e := game.expedition
 		var route: Array = e.path
-		var ratio: float = 1 - absf(1 - 2 * (e.duration - e.eta + fraction) / e.duration)
+		var outward := ceili(e.duration * 0.5)
+		var ratio: float = (e.duration - e.eta + fraction) / outward
+		if e.reached:
+			ratio = (e.eta - fraction) / (e.duration - outward)
 		var step := clampf(ratio * (route.size() - 1), 0, route.size() - 1)
 		var start := ground.map_to_local(route[floori(step)])
 		if step < 1:
@@ -62,6 +73,8 @@ func update_positions(game: Game, structures: Dictionary, ground: TileMapLayer, 
 		var end := ground.map_to_local(route[ceili(step)])
 		scout_position = start.lerp(end, fmod(step, 1.0))
 		_place("scout_" + e.role, e.role, scout_position, used)
+	for unit in game.undead.units:
+		_place("undead_%d" % unit.id, "undead", enemy_position(unit, ground, fraction), used)
 	for key in _sprites.keys():
 		if key not in used:
 			_sprites[key].queue_free()

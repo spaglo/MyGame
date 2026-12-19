@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Texture2D" path="res://art/units/undead_idle_0.png" id="frame_0"]
+
+[ext_resource type="Texture2D" path="res://art/units/undead_idle_1.png" id="frame_1"]
+
+[ext_resource type="Texture2D" path="res://art/units/undead_walk_0.png" id="frame_2"]
+
+[ext_resource type="Texture2D" path="res://art/units/undead_walk_1.png" id="frame_3"]
+
+[ext_resource type="Texture2D" path="res://art/units/undead_walk_2.png" id="frame_4"]
+
+[ext_resource type="Texture2D" path="res://art/units/undead_walk_3.png" id="frame_5"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames"]
+animations = [
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("frame_0")},
+{"duration": 1.0, "texture": ExtResource("frame_1")}
+],
+"loop": true,
+"name": "idle",
+"speed": 2.5
+}
+,
+{
+"frames": [
+{"duration": 1.0, "texture": ExtResource("frame_2")},
+{"duration": 1.0, "texture": ExtResource("frame_3")},
+{"duration": 1.0, "texture": ExtResource("frame_4")},
+{"duration": 1.0, "texture": ExtResource("frame_5")}
+],
+"loop": true,
+"name": "walk",
+"speed": 7.0
+}
+]
+
+[node name="Undead" type="AnimatedSprite2D"]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames")
+animation = "idle"
+offset = Vector2(0, -8)
+autoplay = "idle"

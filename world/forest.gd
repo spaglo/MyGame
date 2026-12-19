@@ -8,7 +8,8 @@ const BUILDINGS := {
 	"castle": preload("res://actors/buildings/castle.tscn"),
 	"farm": preload("res://actors/buildings/farm.tscn"),
 	"lodge": preload("res://actors/buildings/lodge.tscn"),
-	"barracks": preload("res://actors/buildings/barracks.tscn")
+	"barracks": preload("res://actors/buildings/barracks.tscn"),
+	"hunting_lodge": preload("res://actors/buildings/hunting_lodge.tscn")
 }
 const DIAMOND := [Vector2(0, -16), Vector2(32, 0), Vector2(0, 16), Vector2(-32, 0), Vector2(0, -16)]
 const EMPTY := Vector2i(-200, -200)
@@ -34,7 +35,6 @@ var road: Array[Vector3] = []
 var time := 0.0
 var fraction := 0.0
 var dragging := false
-var raid_flash := 0.0
 
 
 func _ready() -> void:
@@ -94,7 +94,6 @@ func setup(model: Game) -> void:
 	game = model
 	selected = ""
 	time = 0.0
-	raid_flash = 0.0
 	hover = EMPTY
 	for sprite in structures.values():
 		if sprite not in _placed.values():
@@ -202,7 +201,6 @@ func _process(delta: float) -> void:
 		hover = cell
 		cursor.queue_redraw()
 	time += delta
-	raid_flash = maxf(0, raid_flash - delta)
 	units.update_positions(game, structures, ground, fraction)
 	effects.queue_redraw()
 
@@ -274,11 +272,10 @@ func _draw_effects() -> void:
 			effects.draw_dashed_line(start, end, Color("ffe198"), 1.5, 4.0)
 		var here: Vector2 = units.scout_position
 		effects.draw_arc(here, 7.0, 0, TAU, 16, Color("ffe198"), 1.5)
-	if raid_flash > 0:
-		var from := _center(game.last_raid.origin)
-		var pulse := clampf(raid_flash, 0, 1)
-		for j in 12:
-			var here := from.lerp(center, 1 - pulse * (1 - 0.04*j))
-			here += Vector2(sin(j * 7.0) * 15, cos(j * 7.0) * 9)
-			effects.draw_circle(here, 4, Color(0.24, 0.10, 0.29, pulse))
-			effects.draw_circle(here, 2, Color(1, 0.45, 0.32, pulse))
+	for unit in game.undead.units:
+		var point: Vector2 = units.enemy_position(unit, ground, fraction)
+		effects.draw_circle(point, 7, Color(0.16, 0.06, 0.27, 0.72))
+		effects.draw_arc(point, 7, 0, TAU, 16, Color("f78cff"), 1)
+		var bar := point + Vector2(-7, -21)
+		effects.draw_rect(Rect2(bar - Vector2.ONE, Vector2(16, 4)), Color("291838"))
+		effects.draw_rect(Rect2(bar, Vector2(14.0 * unit.power / unit.initial, 2)), Color("ed7ee7"))

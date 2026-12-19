@@ -1,4 +1,4 @@
-[gd_resource type="Resource" load_steps=6 format=3]
+[gd_resource type="Resource" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://data/rules.gd" id="1"]
 [ext_resource type="Script" path="res://data/building_balance.gd" id="2"]
@@ -23,6 +23,7 @@ profession = "Лесорубы"
 slots = 2
 yield_wood = 2.2
 scouting = 1.5
+scout_name = "Лесоруб"
 
 [sub_resource type="Resource" id="Barracks"]
 script = ExtResource("2")
@@ -34,6 +35,20 @@ profession = "Воины"
 slots = 3
 defense = 8
 scouting = 2.0
+death_chance = 0.10
+scout_name = "Воин"
+
+[sub_resource type="Resource" id="HuntingLodge"]
+script = ExtResource("2")
+title = "Охотничий домик"
+wood = 18
+food = 4
+role = "hunter"
+profession = "Охотники"
+slots = 2
+scouting = 3.5
+death_chance = 0.06
+scout_name = "Охотник"
 
 [resource]
 script = ExtResource("1")
@@ -49,7 +64,8 @@ castle_hp = 300
 buildings = {
 "farm": SubResource("Farm"),
 "lodge": SubResource("Lodge"),
-"barracks": SubResource("Barracks")
+"barracks": SubResource("Barracks"),
+"hunting_lodge": SubResource("HuntingLodge")
 }
 ration = 0.8
 hunger_grace = 3
@@ -60,6 +76,25 @@ timber_bonus = 1.25
 forest_cost = 1.5
 cover = 1.25
 scout_food = 3
+trail_cost = 1.0
+arrival_days = 2
+population_limit = 9
+arrival_reserve = 15
+arrival_food = 5
+incident_chance = 0.45
+incidents = Array[Dictionary]([{
+"title": "Разорённый амбар",
+"description": "Семейство кабанов вышло к амбару. На заборе осталась щетина.",
+"food": 6, "wood": 0
+}, {
+"title": "Сломанные стволы",
+"description": "Буря повалила деревья и раздавила телегу с брёвнами.",
+"food": 0, "wood": 7
+}, {
+"title": "Следы у брода",
+"description": "Паводок смыл припасы. Следы оставили жители соседнего села.",
+"food": 3, "wood": 3
+}])
 hypotheses = PackedStringArray("Культ", "Хищник", "Некромант", "Заражение")
 clues = Array[Dictionary]([{
 "title": "Увядшая хвоя и туман",
@@ -79,11 +114,11 @@ clues = Array[Dictionary]([{
 "candidates": ["Культ", "Некромант"]
 }])
 growth = 1.6
-raid_threshold = 40.0
+raid_threshold = 8.0
 group_damage = 25
-initial_groups = 5
-reinforcement = 2
+grace_ticks = 4
+discovery_chance = 0.55
 corruption_interval = 5
-corruption_damage = 2
+corruption_damage = 5
 ward_wood = 24
 ward_defense = 10

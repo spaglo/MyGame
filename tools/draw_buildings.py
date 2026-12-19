@@ -122,6 +122,7 @@ def castle():
 def house(kind):
     red = kind == "barracks"
     farm = kind == "farm"
+    hunting = kind == "hunting_lodge"
     d.ellipse((14, 74, 84, 98), (26, 34, 37, 100))
     poly([(14, 84), (48, 68), (81, 84), (48, 100)], "#856032")
     poly([(23, 65), (45, 54), (74, 66), (74, 82), (48, 95), (23, 82)], "#7b4330")
@@ -140,6 +141,10 @@ def house(kind):
     window(34, 59)
     a, b, c = ("#8b2828", "#ca4331", "#fd7941") if red else (
         ("#955125", "#d5872e", "#ffcb62") if farm else ("#63342b", "#9d5032", "#db8844"))
+    if hunting:
+        a, b, c = "#123e37", "#1a7354", "#7dbf76"
+        box(64, 30, 7, 18, "#987572", ink)
+        box(63, 28, 9, 4, "#dcb285", ink)
     poly([(16, 66), (33, 43), (60, 31), (79, 66), (47, 81), (33, 50)], a)
     for i in range(7):
         x, y = 34+i*2, 44+i*5
@@ -165,6 +170,25 @@ def house(kind):
             line((72+sx*5, 47+sy*5, 72+sx*14, 47+sy*14), "#fff0bc", 4)
             line((72, 47, 72+sx*14, 47+sy*14), "#79452a")
         box(70, 45, 5, 5, "#ffd251", ink)
+    elif hunting:
+        # Резная вывеска с рогами и мишень для лучников у входа.
+        poly([(50, 54), (59, 49), (68, 54), (66, 65), (59, 71), (52, 65)], "#e2a853")
+        poly([(52, 55), (59, 51), (66, 55), (64, 64), (59, 68), (54, 64)], "#74392e")
+        for side in (-1, 1):
+            x = 59 + side*8
+            line((59, 60, x, 55, x+side*2, 48), ink, 4)
+            line((59, 60, x, 55, x+side*2, 48), "#ffe2a0", 2)
+            line((x, 55, x-side*3, 50, x-side*3, 47), "#ffe2a0", 2)
+            line((x, 54, x+side*5, 51, x+side*6, 48), "#fff2c8")
+        poly([(55, 57), (63, 57), (61, 64), (59, 66), (57, 64)], "#f4d396")
+        box(58, 63, 3, 2, ink)
+        line((14, 89, 20, 72, 26, 89), ink, 3)
+        line((14, 89, 20, 72, 26, 89), "#d9984b")
+        for r, color in [(8, ink), (7, "#ceb07a"), (6, "#a3342d"), (4, "#ffeda7"), (2, "#e25832")]:
+            d.ellipse((20-r, 73-r, 20+r, 73+r), color)
+        line((20, 73, 8, 63), ink, 2)
+        line((20, 72, 8, 62), "#ffba5c")
+        poly([(6, 59), (12, 62), (13, 66), (8, 65)], "#e0592b")
     elif red:
         flag(57, 34)
         for x in (22, 27):
@@ -186,7 +210,7 @@ def house(kind):
         poly([(11, 61), (23, 55), (27, 66), (12, 66)], "#bcc9c3")
 
 
-for name in ["castle", "farm", "lodge", "barracks"]:
+for name in ["castle", "farm", "lodge", "barracks", "hunting_lodge"]:
     im = Image.new("RGBA", (96, 104))
     d = ImageDraw.Draw(im)
     if name == "castle":

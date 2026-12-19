@@ -59,7 +59,7 @@ offset_right = 725
 offset_bottom = 156
 mouse_filter = 2
 theme_override_font_sizes/font_size = 18
-text = "Выберите постройку и нажмите на клетку поляны."
+text = "На поляне постройте ферму и назначьте двух фермеров."
 vertical_alignment = 1
 
 [node name="Step2" type="Label" parent="."]
@@ -69,7 +69,7 @@ offset_right = 725
 offset_bottom = 192
 mouse_filter = 2
 theme_override_font_sizes/font_size = 18
-text = "Назначьте двух фермеров, иначе город начнёт голодать."
+text = "Лесорубы приносят дерево, воины бьют нежить у ворот."
 vertical_alignment = 1
 
 [node name="Step3" type="Label" parent="."]
@@ -79,7 +79,7 @@ offset_right = 725
 offset_bottom = 228
 mouse_filter = 2
 theme_override_font_sizes/font_size = 18
-text = "Лесорубы приносят дерево, воины сдерживают набеги."
+text = "Охотник ускоряет путь через лес. В лесу он рискует жизнью."
 vertical_alignment = 1
 
 [node name="Step4" type="Label" parent="."]
@@ -89,7 +89,7 @@ offset_right = 725
 offset_bottom = 264
 mouse_filter = 2
 theme_override_font_sizes/font_size = 18
-text = "Числа у запасов показывают изменение за один такт."
+text = "Вылазка может дать улику, поднять нежить или увести по ложному следу."
 vertical_alignment = 1
 
 [node name="Step5" type="Label" parent="."]
@@ -99,7 +99,7 @@ offset_right = 725
 offset_bottom = 300
 mouse_filter = 2
 theme_override_font_sizes/font_size = 18
-text = "Откройте досье и отправьте разведчика за уликами."
+text = "Определите врага в досье и поставьте оберег с помощью воина."
 vertical_alignment = 1
 
 [node name="Step6" type="Label" parent="."]
@@ -109,7 +109,7 @@ offset_right = 725
 offset_bottom = 336
 mouse_filter = 2
 theme_override_font_sizes/font_size = 18
-text = "Оберег ослабляет врага и снимает усиление от тумана."
+text = "Для приёма жителей нужны запасы еды. Условия есть в летописи."
 vertical_alignment = 1
 
 [node name="Step7" type="Label" parent="."]
@@ -141,7 +141,7 @@ offset_bottom = 408
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
 theme_override_font_sizes/font_size = 18
-text = "1 / 2 / 3   •   строительство"
+text = "1 – 4   •   строительство"
 vertical_alignment = 1
 
 [node name="KeyLeft1" type="Label" parent="."]
@@ -185,7 +185,7 @@ offset_bottom = 480
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
 theme_override_font_sizes/font_size = 18
-text = "Tab   •   досье"
+text = "Tab   •   досье       J   •   летопись"
 vertical_alignment = 1
 
 [node name="Restart" type="Button" parent="."]

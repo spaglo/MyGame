@@ -18,7 +18,14 @@ func advance(g: Game, count: int) -> void:
 
 
 func _initialize() -> void:
-	var g := Game.new()
+	# Базовый цикл без случайных вылазок нежити, происшествий и пополнений.
+	# Варианты с этими событиями проверяются отдельно в forest_test.gd.
+	var safe := Game.DEFAULT_RULES.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
+	safe.incident_chance = 0.0
+	safe.discovery_chance = 0.0
+	safe.buildings.barracks.death_chance = 0.0
+	safe.population_limit = safe.population
+	var g := Game.new(safe)
 	check(g.food == 45 and g.wood == 65 and g.hp == 300 and g.available() == 6, "Старт")
 	check(g.day == 1 and g.buildings[g.castle_cell] == "castle", "Замок")
 	check(g.assign("farmer", 1) != "", "Нет здания")
@@ -49,38 +56,46 @@ func _initialize() -> void:
 	g.scout("warrior")
 	advance(g, g.expedition.eta)
 	check(g.hypotheses() == ["Некромант"] and g.counter() == "", "Раскрытие угрозы")
-	check(g.counter() != "" and g.raids == 1 and g.hp < 300, "Первая атака")
+	check(g.counter() != "" and g.undead.spawned > 0 and g.hp < 300, "Первая атака")
 	check(g.repair() == "" and g.repair() != "", "Ремонт")
 	check(g.demolish(farm) == "" and g.workers.farmer == 0 and g.available() == 2, "Освобождение рабочих")
 	check(g.build("farm", farm) == "", "Перестройка")
 	g.assign("farmer", 1)
 	g.assign("farmer", 1)
 	advance(g, 100)
-	check(g.result == "win" and g.raids == 3 and g.tick == 60 and g.day == 12, "Дожить до конца")
+	check(g.result == "win" and g.undead.stopped > 0 and g.tick == 60 and g.day == 12, "Дожить до конца")
 	check(g.assign("farmer", -1) != "" and g.demolish(farm) != "", "Конец партии")
-	var idle := Game.new()
+	var idle := Game.new(safe)
 	advance(idle, 60)
 	check(idle.result == "loss" and idle.population == 0, "Голод")
-	var undefended := Game.new()
+	var undefended := Game.new(safe)
 	undefended.build("farm", farm)
 	undefended.assign("farmer", 1)
 	undefended.assign("farmer", 1)
 	advance(undefended, 60)
-	check(undefended.result == "loss" and undefended.hp == 0 and undefended.tick == 40, "Падение замка")
-	var defense := Game.new()
+	check(undefended.result == "loss" and undefended.hp == 0 and undefended.tick < 60, "Падение замка")
+	var defense := Game.new(safe)
 	defense.build("farm", farm)
 	defense.build("barracks", Vector2i(6, 8))
 	for i in 2:
 		defense.assign("farmer", 1)
 	for i in 3:
 		defense.assign("warrior", 1)
-	advance(defense, 19)
-	check(defense.hp == 300 and defense.raids == 0, "Рост до порога")
+	advance(defense, 7)
+	check(defense.hp == 300 and defense.undead.spawned == 0, "Рост до порога")
 	defense.step()
-	check(defense.corruption.size() == 4 and defense.hp == 255, "Урон с учётом тумана")
-	advance(defense, 40)
-	check(defense.result == "loss" and defense.tick == 60, "Атака раньше победы на последнем такте")
-	var trapped := Game.new()
+	check(defense.corruption.size() == 1 and defense.hp == 300 and defense.undead.spawned == 1, "Выход из леса")
+	advance(defense, defense.undead.nearest() - 1)
+	check(defense.hp == 300, "До подхода к замку урона нет")
+	defense.step()
+	check(defense.hp == 294, "Урон с учётом тумана и гарнизона")
+	var siege := Game.new(safe)
+	siege.tick = 59
+	siege.hp = 1
+	siege.undead.spawn(siege.castle_cell + Vector2i.UP, 25, 0)
+	siege.step()
+	check(siege.result == "loss" and siege.tick == 60, "Атака раньше победы на последнем такте")
+	var trapped := Game.new(safe)
 	trapped.wood = 150
 	trapped.build("barracks", Vector2i(9, 8))
 	trapped.assign("warrior", 1)
@@ -90,7 +105,7 @@ func _initialize() -> void:
 	check(trapped.scout("warrior") != "" and trapped.food == before, "Нет выхода, запас не списан")
 	trapped.demolish(Vector2i(8, 7))
 	check(trapped.scout("warrior") == "", "Проход снова открыт")
-	var starved := Game.new()
+	var starved := Game.new(safe)
 	starved.build("lodge", Vector2i(7, 8))
 	starved.assign("lumberjack", 1)
 	starved.population = 1

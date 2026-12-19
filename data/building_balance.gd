@@ -10,3 +10,5 @@ extends Resource
 @export var yield_wood: float
 @export var defense: int
 @export var scouting: float
+@export_range(0.0, 1.0, 0.01) var death_chance: float
+@export var scout_name: String

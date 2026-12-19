@@ -24,13 +24,22 @@ extends Resource
 @export var scout_food: int
 @export var clues: Array[Dictionary]
 @export var hypotheses: PackedStringArray
+@export_range(0.0, 1.0, 0.01) var incident_chance: float
+@export var incidents: Array[Dictionary]
+@export var trail_cost: float
+
+@export_group("Поселенцы")
+@export_range(1, 12) var arrival_days: int
+@export var population_limit: int
+@export var arrival_reserve: int
+@export var arrival_food: int
 
 @export_group("Некромант")
 @export var growth: float
 @export var raid_threshold: float
 @export var group_damage: int
-@export var initial_groups: int
-@export var reinforcement: int
+@export var grace_ticks: int
+@export_range(0.0, 1.0, 0.01) var discovery_chance: float
 @export var corruption_interval: int
 @export var corruption_damage: int
 @export var ward_wood: int

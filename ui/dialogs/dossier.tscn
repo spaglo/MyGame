@@ -77,7 +77,7 @@ offset_bottom = 95
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
 theme_override_font_sizes/font_size = 18
-text = "Отправьте воина или лесоруба за уликами. На время вылазки"
+text = "Разведчик оставляет свой пост до возвращения. Охотник"
 vertical_alignment = 1
 
 [node name="Line1" type="Label" parent="Intro"]
@@ -88,7 +88,7 @@ offset_bottom = 125
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
 theme_override_font_sizes/font_size = 18
-text = "он не будет защищать город или заготавливать дерево."
+text = "самый быстрый. Из города он покажет другим короткий путь."
 vertical_alignment = 1
 
 [node name="Line2" type="Label" parent="Intro"]
@@ -98,7 +98,7 @@ offset_right = 680
 offset_bottom = 174
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
-text = "Воин идёт быстрее. Лесоруб оставит оборону в полном составе."
+text = "Иногда след ведёт к обычной беде. Тогда версии не изменятся."
 vertical_alignment = 1
 
 [node name="Line3" type="Label" parent="Intro"]
@@ -108,7 +108,7 @@ offset_right = 680
 offset_bottom = 209
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
-text = "Улики помогут опознать угрозу и снять усиление от тумана."
+text = "На месте находки можно потревожить нежить. Оставьте стражу."
 vertical_alignment = 1
 
 [node name="Scroll" type="ScrollContainer" parent="."]
@@ -137,20 +137,33 @@ vertical_alignment = 1
 [node name="Warrior" type="Button" parent="."]
 offset_left = 35
 offset_top = 456
-offset_right = 367
+offset_right = 254
 offset_bottom = 504
 focus_mode = 0
 mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
 text = "Послать воина"
 metadata/action = "scout_warrior"
 
+[node name="Hunter" type="Button" parent="."]
+offset_left = 266
+offset_top = 456
+offset_right = 484
+offset_bottom = 504
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "Послать охотника"
+metadata/action = "scout_hunter"
+
 [node name="Lumberjack" type="Button" parent="."]
-offset_left = 383
+offset_left = 496
 offset_top = 456
 offset_right = 715
 offset_bottom = 504
 focus_mode = 0
 mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
 text = "Послать лесоруба"
 metadata/action = "scout_lumberjack"
 
