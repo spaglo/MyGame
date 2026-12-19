@@ -1,0 +1,75 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Theme" path="res://ui/frontier.tres" id="1_frontier"]
+
+[node name="End" type="Panel"]
+custom_minimum_size = Vector2(750, 386)
+offset_right = 750
+offset_bottom = 386
+theme = ExtResource("1_frontier")
+texture_filter = 1
+theme_type_variation = &"AccentPanel"
+
+[node name="Title" type="Label" parent="."]
+offset_left = 35
+offset_top = 12
+offset_right = 655
+offset_bottom = 67
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_colors/font_color = Color(0.9608, 0.8039, 0.4784, 1)
+theme_override_font_sizes/font_size = 34
+text = "Итоги обороны"
+vertical_alignment = 1
+
+[node name="Rule" type="ColorRect" parent="."]
+offset_left = 35
+offset_top = 76
+offset_right = 715
+offset_bottom = 77
+mouse_filter = 2
+color = Color(0.3216, 0.3922, 0.3608, 1)
+
+[node name="Outcome" type="Label" parent="."]
+offset_left = 35
+offset_top = 87
+offset_right = 715
+offset_bottom = 140
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 33
+text = "Город выстоял!"
+vertical_alignment = 1
+
+[node name="Town" type="Label" parent="."]
+offset_left = 35
+offset_top = 157
+offset_right = 715
+offset_bottom = 189
+mouse_filter = 2
+theme_override_font_sizes/font_size = 20
+text = "День 12    •    Прочность замка 300    •    Жителей 6"
+vertical_alignment = 1
+
+[node name="Battle" type="Label" parent="."]
+offset_left = 35
+offset_top = 199
+offset_right = 715
+offset_bottom = 231
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+theme_override_font_sizes/font_size = 18
+text = "Набегов  3     •     Найдено улик  3"
+vertical_alignment = 1
+
+[node name="Restart" type="Button" parent="."]
+offset_left = 35
+offset_top = 288
+offset_right = 715
+offset_bottom = 346
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ActionButton"
+theme_override_font_sizes/font_size = 20
+text = "Новая партия"
+metadata/action = "restart"

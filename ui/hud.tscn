@@ -1,0 +1,212 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Theme" path="res://ui/frontier.tres" id="1_frontier"]
+[ext_resource type="Script" path="res://ui/hud.gd" id="2_hud"]
+[ext_resource type="PackedScene" path="res://ui/panels/header.tscn" id="3_header"]
+[ext_resource type="Texture2D" path="res://art/icons/castle.png" id="4_castle"]
+[ext_resource type="PackedScene" path="res://ui/panels/construction.tscn" id="5_construction"]
+[ext_resource type="PackedScene" path="res://ui/panels/jobs.tscn" id="6_jobs"]
+[ext_resource type="PackedScene" path="res://ui/panels/scouting.tscn" id="7_scouting"]
+[ext_resource type="PackedScene" path="res://ui/dialogs/help.tscn" id="8_help"]
+[ext_resource type="PackedScene" path="res://ui/dialogs/building.tscn" id="9_building"]
+[ext_resource type="PackedScene" path="res://ui/dialogs/end.tscn" id="10_end"]
+[ext_resource type="PackedScene" path="res://ui/dialogs/dossier.tscn" id="11_dossier"]
+
+[node name="HUD" type="Control"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+theme = ExtResource("1_frontier")
+texture_filter = 1
+mouse_filter = 2
+script = ExtResource("2_hud")
+
+[node name="Header" parent="." instance=ExtResource("3_header")]
+
+
+[node name="Mission" type="Panel" parent="."]
+offset_left = 22
+offset_top = 107
+offset_right = 406
+offset_bottom = 188
+theme_type_variation = &"QuestPanel"
+
+[node name="Title" type="Label" parent="Mission"]
+offset_left = 21
+offset_top = 3
+offset_right = 377
+offset_bottom = 40
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_colors/font_color = Color(0.9608, 0.8039, 0.4784, 1)
+theme_override_font_sizes/font_size = 24
+text = "Продержитесь 12 дней"
+vertical_alignment = 1
+
+[node name="Hint" type="Label" parent="Mission"]
+offset_left = 22
+offset_top = 38
+offset_right = 377
+offset_bottom = 67
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "Постройте ферму на поляне"
+vertical_alignment = 1
+
+[node name="Camera" type="VBoxContainer" parent="."]
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -68
+offset_top = 109
+offset_right = -24
+offset_bottom = 300
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Help" type="Button" parent="Camera"]
+layout_mode = 2
+custom_minimum_size = Vector2(44, 44)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+text = "?"
+metadata/action = "help"
+tooltip_text = "Помощь"
+
+[node name="In" type="Button" parent="Camera"]
+layout_mode = 2
+custom_minimum_size = Vector2(44, 44)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+text = "+"
+metadata/action = "zoom_in"
+tooltip_text = "Приблизить"
+
+[node name="Out" type="Button" parent="Camera"]
+layout_mode = 2
+custom_minimum_size = Vector2(44, 44)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+text = "−"
+metadata/action = "zoom_out"
+tooltip_text = "Отдалить"
+
+[node name="Home" type="Button" parent="Camera"]
+layout_mode = 2
+custom_minimum_size = Vector2(44, 44)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+metadata/action = "home"
+tooltip_text = "Вернуться к замку"
+
+[node name="Icon" type="TextureRect" parent="Camera/Home"]
+offset_left = 9
+offset_top = 9
+offset_right = 35
+offset_bottom = 35
+mouse_filter = 2
+texture = ExtResource("4_castle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Dock" type="Control" parent="."]
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = -698
+offset_top = -199
+offset_right = 698
+offset_bottom = -20
+mouse_filter = 2
+
+[node name="Construction" parent="Dock" instance=ExtResource("5_construction")]
+offset_left = 0
+offset_top = 0
+offset_right = 679
+offset_bottom = 179
+
+[node name="Jobs" parent="Dock" instance=ExtResource("6_jobs")]
+offset_left = 693
+offset_top = 0
+offset_right = 1058
+offset_bottom = 179
+
+[node name="Scouting" parent="Dock" instance=ExtResource("7_scouting")]
+offset_left = 1072
+offset_top = 0
+offset_right = 1396
+offset_bottom = 179
+
+[node name="Dimmer" type="ColorRect" parent="."]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 1
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+visible = false
+color = Color(0.02, 0.05, 0.08, 0.68)
+
+[node name="Shade" type="CenterContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Help" parent="Shade" instance=ExtResource("8_help")]
+layout_mode = 2
+visible = false
+
+[node name="Building" parent="Shade" instance=ExtResource("9_building")]
+layout_mode = 2
+visible = false
+
+[node name="End" parent="Shade" instance=ExtResource("10_end")]
+layout_mode = 2
+visible = false
+
+[node name="Dossier" parent="Shade" instance=ExtResource("11_dossier")]
+layout_mode = 2
+visible = false
+
+[node name="Toast" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 1
+anchor_right = 0.5
+anchor_bottom = 1
+offset_left = 0
+offset_top = -253
+offset_right = 0
+offset_bottom = -211
+mouse_filter = 2
+grow_horizontal = 2
+visible = false
+
+[node name="Padding" type="MarginContainer" parent="Toast"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_right = 22
+
+[node name="Text" type="Label" parent="Toast/Padding"]
+layout_mode = 2
+mouse_filter = 2
+text = "Известие"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,267 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Theme" path="res://ui/frontier.tres" id="1_frontier"]
+[ext_resource type="Texture2D" path="res://art/buildings/farm.png" id="2_farm"]
+[ext_resource type="Texture2D" path="res://art/icons/wood.png" id="3_wood"]
+[ext_resource type="Texture2D" path="res://art/buildings/lodge.png" id="4_lodge"]
+[ext_resource type="Texture2D" path="res://art/icons/food.png" id="5_food"]
+[ext_resource type="Texture2D" path="res://art/buildings/barracks.png" id="6_barracks"]
+
+[node name="Construction" type="Panel"]
+offset_left = 0
+offset_top = 0
+offset_right = 679
+offset_bottom = 179
+theme = ExtResource("1_frontier")
+texture_filter = 1
+theme_type_variation = &"AccentPanel"
+
+[node name="Title" type="Label" parent="."]
+offset_left = 19
+offset_top = 5
+offset_right = 274
+offset_bottom = 42
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_colors/font_color = Color(0.9608, 0.8039, 0.4784, 1)
+theme_override_font_sizes/font_size = 25
+text = "Строительство"
+vertical_alignment = 1
+
+[node name="Instructions" type="Label" parent="."]
+offset_left = 355
+offset_top = 13
+offset_right = 657
+offset_bottom = 39
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+theme_override_font_sizes/font_size = 15
+text = "Выберите здание, затем клетку"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Farm" type="Button" parent="."]
+offset_left = 16
+offset_top = 53
+offset_right = 225
+offset_bottom = 162
+focus_mode = 0
+mouse_default_cursor_shape = 2
+metadata/action = "build_farm"
+toggle_mode = true
+
+[node name="Art" type="TextureRect" parent="Farm"]
+offset_left = -4
+offset_top = -5
+offset_right = 92
+offset_bottom = 99
+mouse_filter = 2
+texture = ExtResource("2_farm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Farm"]
+offset_left = 87
+offset_top = 10
+offset_right = 207
+offset_bottom = 41
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 22
+text = "Ферма"
+vertical_alignment = 1
+
+[node name="Detail" type="Label" parent="Farm"]
+offset_left = 87
+offset_top = 36
+offset_right = 205
+offset_bottom = 62
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+theme_override_font_sizes/font_size = 14
+text = "2 места"
+vertical_alignment = 1
+
+[node name="WoodIcon" type="TextureRect" parent="Farm"]
+offset_left = 87
+offset_top = 69
+offset_right = 110
+offset_bottom = 92
+mouse_filter = 2
+texture = ExtResource("3_wood")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Wood" type="Label" parent="Farm"]
+offset_left = 112
+offset_top = 67
+offset_right = 142
+offset_bottom = 93
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "20"
+vertical_alignment = 1
+
+[node name="Lodge" type="Button" parent="."]
+offset_left = 235
+offset_top = 53
+offset_right = 444
+offset_bottom = 162
+focus_mode = 0
+mouse_default_cursor_shape = 2
+metadata/action = "build_lodge"
+toggle_mode = true
+
+[node name="Art" type="TextureRect" parent="Lodge"]
+offset_left = -4
+offset_top = -5
+offset_right = 92
+offset_bottom = 99
+mouse_filter = 2
+texture = ExtResource("4_lodge")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Lodge"]
+offset_left = 87
+offset_top = 10
+offset_right = 207
+offset_bottom = 41
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 22
+text = "Домик"
+vertical_alignment = 1
+
+[node name="Detail" type="Label" parent="Lodge"]
+offset_left = 87
+offset_top = 36
+offset_right = 205
+offset_bottom = 62
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 20
+text = "лесоруба"
+vertical_alignment = 1
+
+[node name="WoodIcon" type="TextureRect" parent="Lodge"]
+offset_left = 87
+offset_top = 69
+offset_right = 110
+offset_bottom = 92
+mouse_filter = 2
+texture = ExtResource("3_wood")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Wood" type="Label" parent="Lodge"]
+offset_left = 112
+offset_top = 67
+offset_right = 142
+offset_bottom = 93
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "15"
+vertical_alignment = 1
+
+[node name="FoodIcon" type="TextureRect" parent="Lodge"]
+offset_left = 142
+offset_top = 69
+offset_right = 165
+offset_bottom = 92
+mouse_filter = 2
+texture = ExtResource("5_food")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Food" type="Label" parent="Lodge"]
+offset_left = 168
+offset_top = 67
+offset_right = 199
+offset_bottom = 93
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "5"
+vertical_alignment = 1
+
+[node name="Barracks" type="Button" parent="."]
+offset_left = 454
+offset_top = 53
+offset_right = 663
+offset_bottom = 162
+focus_mode = 0
+mouse_default_cursor_shape = 2
+metadata/action = "build_barracks"
+toggle_mode = true
+
+[node name="Art" type="TextureRect" parent="Barracks"]
+offset_left = -4
+offset_top = -5
+offset_right = 92
+offset_bottom = 99
+mouse_filter = 2
+texture = ExtResource("6_barracks")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Barracks"]
+offset_left = 87
+offset_top = 10
+offset_right = 207
+offset_bottom = 41
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 22
+text = "Казарма"
+vertical_alignment = 1
+
+[node name="Detail" type="Label" parent="Barracks"]
+offset_left = 87
+offset_top = 36
+offset_right = 205
+offset_bottom = 62
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+theme_override_font_sizes/font_size = 14
+text = "3 места"
+vertical_alignment = 1
+
+[node name="WoodIcon" type="TextureRect" parent="Barracks"]
+offset_left = 87
+offset_top = 69
+offset_right = 110
+offset_bottom = 92
+mouse_filter = 2
+texture = ExtResource("3_wood")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Wood" type="Label" parent="Barracks"]
+offset_left = 112
+offset_top = 67
+offset_right = 142
+offset_bottom = 93
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "30"
+vertical_alignment = 1
+
+[node name="FoodIcon" type="TextureRect" parent="Barracks"]
+offset_left = 142
+offset_top = 69
+offset_right = 165
+offset_bottom = 92
+mouse_filter = 2
+texture = ExtResource("5_food")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Food" type="Label" parent="Barracks"]
+offset_left = 168
+offset_top = 67
+offset_right = 199
+offset_bottom = 93
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "10"
+vertical_alignment = 1

@@ -1,0 +1,212 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Theme" path="res://ui/frontier.tres" id="1_frontier"]
+[ext_resource type="Texture2D" path="res://art/icons/farmer.png" id="2_farmer"]
+[ext_resource type="Texture2D" path="res://art/icons/lumberjack.png" id="3_lumberjack"]
+[ext_resource type="Texture2D" path="res://art/icons/warrior.png" id="4_warrior"]
+
+[node name="Jobs" type="Panel"]
+offset_left = 0
+offset_top = 0
+offset_right = 365
+offset_bottom = 179
+theme = ExtResource("1_frontier")
+texture_filter = 1
+
+[node name="Title" type="Label" parent="."]
+offset_left = 18
+offset_top = 6
+offset_right = 189
+offset_bottom = 43
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_colors/font_color = Color(0.9608, 0.8039, 0.4784, 1)
+theme_override_font_sizes/font_size = 24
+text = "Жители"
+vertical_alignment = 1
+
+[node name="Free" type="Label" parent="."]
+offset_left = 190
+offset_top = 11
+offset_right = 341
+offset_bottom = 38
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.6471, 0.8863, 0.6078, 1)
+theme_override_font_sizes/font_size = 16
+text = "Свободно  6"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Farmer" type="Control" parent="."]
+offset_left = 0
+offset_top = 47
+offset_right = 365
+offset_bottom = 81
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Farmer"]
+offset_left = 18
+offset_top = 3
+offset_right = 46
+offset_bottom = 31
+mouse_filter = 2
+texture = ExtResource("2_farmer")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Role" type="Label" parent="Farmer"]
+offset_left = 55
+offset_top = 0
+offset_right = 193
+offset_bottom = 34
+mouse_filter = 2
+text = "Фермеры"
+vertical_alignment = 1
+
+[node name="Minus" type="Button" parent="Farmer"]
+offset_left = 194
+offset_top = 0
+offset_right = 230
+offset_bottom = 34
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 21
+text = "−"
+metadata/action = "dec_farmer"
+
+[node name="Count" type="Label" parent="Farmer"]
+offset_left = 230
+offset_top = 0
+offset_right = 309
+offset_bottom = 34
+mouse_filter = 2
+text = "0 / 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Plus" type="Button" parent="Farmer"]
+offset_left = 309
+offset_top = 0
+offset_right = 345
+offset_bottom = 34
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 21
+text = "+"
+metadata/action = "inc_farmer"
+
+[node name="Lumberjack" type="Control" parent="."]
+offset_left = 0
+offset_top = 88
+offset_right = 365
+offset_bottom = 122
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Lumberjack"]
+offset_left = 18
+offset_top = 3
+offset_right = 46
+offset_bottom = 31
+mouse_filter = 2
+texture = ExtResource("3_lumberjack")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Role" type="Label" parent="Lumberjack"]
+offset_left = 55
+offset_top = 0
+offset_right = 193
+offset_bottom = 34
+mouse_filter = 2
+text = "Лесорубы"
+vertical_alignment = 1
+
+[node name="Minus" type="Button" parent="Lumberjack"]
+offset_left = 194
+offset_top = 0
+offset_right = 230
+offset_bottom = 34
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 21
+text = "−"
+metadata/action = "dec_lumberjack"
+
+[node name="Count" type="Label" parent="Lumberjack"]
+offset_left = 230
+offset_top = 0
+offset_right = 309
+offset_bottom = 34
+mouse_filter = 2
+text = "0 / 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Plus" type="Button" parent="Lumberjack"]
+offset_left = 309
+offset_top = 0
+offset_right = 345
+offset_bottom = 34
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 21
+text = "+"
+metadata/action = "inc_lumberjack"
+
+[node name="Warrior" type="Control" parent="."]
+offset_left = 0
+offset_top = 129
+offset_right = 365
+offset_bottom = 163
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Warrior"]
+offset_left = 18
+offset_top = 3
+offset_right = 46
+offset_bottom = 31
+mouse_filter = 2
+texture = ExtResource("4_warrior")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Role" type="Label" parent="Warrior"]
+offset_left = 55
+offset_top = 0
+offset_right = 193
+offset_bottom = 34
+mouse_filter = 2
+text = "Воины"
+vertical_alignment = 1
+
+[node name="Minus" type="Button" parent="Warrior"]
+offset_left = 194
+offset_top = 0
+offset_right = 230
+offset_bottom = 34
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 21
+text = "−"
+metadata/action = "dec_warrior"
+
+[node name="Count" type="Label" parent="Warrior"]
+offset_left = 230
+offset_top = 0
+offset_right = 309
+offset_bottom = 34
+mouse_filter = 2
+text = "0 / 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Plus" type="Button" parent="Warrior"]
+offset_left = 309
+offset_top = 0
+offset_right = 345
+offset_bottom = 34
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 21
+text = "+"
+metadata/action = "inc_warrior"

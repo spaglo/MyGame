@@ -1,0 +1,271 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://art/terrain/tree_0.png" id="1_wu856"]
+[ext_resource type="Texture2D" path="res://art/terrain/tree_1.png" id="2_carku"]
+[ext_resource type="Texture2D" path="res://art/terrain/tree_2.png" id="3_jelbs"]
+[ext_resource type="Texture2D" path="res://art/terrain/tree_3.png" id="4_3j6fe"]
+[ext_resource type="Texture2D" path="res://art/terrain/tree_4.png" id="5_5ncu6"]
+[ext_resource type="Texture2D" path="res://art/terrain/tree_5.png" id="6_af2jl"]
+[ext_resource type="Texture2D" path="res://art/terrain/tree_6.png" id="7_rotcg"]
+[ext_resource type="Texture2D" path="res://art/terrain/tree_7.png" id="8_0v1b7"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d3uf4"]
+texture = ExtResource("1_wu856")
+texture_region_size = Vector2i(80, 96)
+0:0/next_alternative_id = 9
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 30)
+0:0/1 = 1
+0:0/1/texture_origin = Vector2i(0, 30)
+0:0/1/modulate = Color(0.9071429, 0.9357143, 0.95, 1)
+0:0/2 = 2
+0:0/2/texture_origin = Vector2i(0, 30)
+0:0/2/modulate = Color(0.8142857, 0.87142855, 0.9, 1)
+0:0/3 = 3
+0:0/3/texture_origin = Vector2i(0, 30)
+0:0/3/modulate = Color(0.7214286, 0.80714285, 0.85, 1)
+0:0/4 = 4
+0:0/4/texture_origin = Vector2i(0, 30)
+0:0/4/modulate = Color(0.6285714, 0.7428571, 0.79999995, 1)
+0:0/5 = 5
+0:0/5/texture_origin = Vector2i(0, 30)
+0:0/5/modulate = Color(0.53571427, 0.67857146, 0.75, 1)
+0:0/6 = 6
+0:0/6/texture_origin = Vector2i(0, 30)
+0:0/6/modulate = Color(0.44285715, 0.6142857, 0.7, 1)
+0:0/7 = 7
+0:0/7/texture_origin = Vector2i(0, 30)
+0:0/7/modulate = Color(0.35000002, 0.55, 0.65, 1)
+0:0/8 = 8
+0:0/8/texture_origin = Vector2i(0, 30)
+0:0/8/modulate = Color(1, 0.54, 1, 1)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h6ipt"]
+texture = ExtResource("2_carku")
+texture_region_size = Vector2i(80, 96)
+0:0/next_alternative_id = 9
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 30)
+0:0/1 = 1
+0:0/1/texture_origin = Vector2i(0, 30)
+0:0/1/modulate = Color(0.9071429, 0.9357143, 0.95, 1)
+0:0/2 = 2
+0:0/2/texture_origin = Vector2i(0, 30)
+0:0/2/modulate = Color(0.8142857, 0.87142855, 0.9, 1)
+0:0/3 = 3
+0:0/3/texture_origin = Vector2i(0, 30)
+0:0/3/modulate = Color(0.7214286, 0.80714285, 0.85, 1)
+0:0/4 = 4
+0:0/4/texture_origin = Vector2i(0, 30)
+0:0/4/modulate = Color(0.6285714, 0.7428571, 0.79999995, 1)
+0:0/5 = 5
+0:0/5/texture_origin = Vector2i(0, 30)
+0:0/5/modulate = Color(0.53571427, 0.67857146, 0.75, 1)
+0:0/6 = 6
+0:0/6/texture_origin = Vector2i(0, 30)
+0:0/6/modulate = Color(0.44285715, 0.6142857, 0.7, 1)
+0:0/7 = 7
+0:0/7/texture_origin = Vector2i(0, 30)
+0:0/7/modulate = Color(0.35000002, 0.55, 0.65, 1)
+0:0/8 = 8
+0:0/8/texture_origin = Vector2i(0, 30)
+0:0/8/modulate = Color(1, 0.54, 1, 1)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j1li3"]
+texture = ExtResource("3_jelbs")
+texture_region_size = Vector2i(80, 96)
+0:0/next_alternative_id = 9
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 30)
+0:0/1 = 1
+0:0/1/texture_origin = Vector2i(0, 30)
+0:0/1/modulate = Color(0.9071429, 0.9357143, 0.95, 1)
+0:0/2 = 2
+0:0/2/texture_origin = Vector2i(0, 30)
+0:0/2/modulate = Color(0.8142857, 0.87142855, 0.9, 1)
+0:0/3 = 3
+0:0/3/texture_origin = Vector2i(0, 30)
+0:0/3/modulate = Color(0.7214286, 0.80714285, 0.85, 1)
+0:0/4 = 4
+0:0/4/texture_origin = Vector2i(0, 30)
+0:0/4/modulate = Color(0.6285714, 0.7428571, 0.79999995, 1)
+0:0/5 = 5
+0:0/5/texture_origin = Vector2i(0, 30)
+0:0/5/modulate = Color(0.53571427, 0.67857146, 0.75, 1)
+0:0/6 = 6
+0:0/6/texture_origin = Vector2i(0, 30)
+0:0/6/modulate = Color(0.44285715, 0.6142857, 0.7, 1)
+0:0/7 = 7
+0:0/7/texture_origin = Vector2i(0, 30)
+0:0/7/modulate = Color(0.35000002, 0.55, 0.65, 1)
+0:0/8 = 8
+0:0/8/texture_origin = Vector2i(0, 30)
+0:0/8/modulate = Color(1, 0.54, 1, 1)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s4jny"]
+texture = ExtResource("4_3j6fe")
+texture_region_size = Vector2i(80, 96)
+0:0/next_alternative_id = 9
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 30)
+0:0/1 = 1
+0:0/1/texture_origin = Vector2i(0, 30)
+0:0/1/modulate = Color(0.9071429, 0.9357143, 0.95, 1)
+0:0/2 = 2
+0:0/2/texture_origin = Vector2i(0, 30)
+0:0/2/modulate = Color(0.8142857, 0.87142855, 0.9, 1)
+0:0/3 = 3
+0:0/3/texture_origin = Vector2i(0, 30)
+0:0/3/modulate = Color(0.7214286, 0.80714285, 0.85, 1)
+0:0/4 = 4
+0:0/4/texture_origin = Vector2i(0, 30)
+0:0/4/modulate = Color(0.6285714, 0.7428571, 0.79999995, 1)
+0:0/5 = 5
+0:0/5/texture_origin = Vector2i(0, 30)
+0:0/5/modulate = Color(0.53571427, 0.67857146, 0.75, 1)
+0:0/6 = 6
+0:0/6/texture_origin = Vector2i(0, 30)
+0:0/6/modulate = Color(0.44285715, 0.6142857, 0.7, 1)
+0:0/7 = 7
+0:0/7/texture_origin = Vector2i(0, 30)
+0:0/7/modulate = Color(0.35000002, 0.55, 0.65, 1)
+0:0/8 = 8
+0:0/8/texture_origin = Vector2i(0, 30)
+0:0/8/modulate = Color(1, 0.54, 1, 1)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_weeju"]
+texture = ExtResource("5_5ncu6")
+texture_region_size = Vector2i(80, 96)
+0:0/next_alternative_id = 9
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 30)
+0:0/1 = 1
+0:0/1/texture_origin = Vector2i(0, 30)
+0:0/1/modulate = Color(0.9071429, 0.9357143, 0.95, 1)
+0:0/2 = 2
+0:0/2/texture_origin = Vector2i(0, 30)
+0:0/2/modulate = Color(0.8142857, 0.87142855, 0.9, 1)
+0:0/3 = 3
+0:0/3/texture_origin = Vector2i(0, 30)
+0:0/3/modulate = Color(0.7214286, 0.80714285, 0.85, 1)
+0:0/4 = 4
+0:0/4/texture_origin = Vector2i(0, 30)
+0:0/4/modulate = Color(0.6285714, 0.7428571, 0.79999995, 1)
+0:0/5 = 5
+0:0/5/texture_origin = Vector2i(0, 30)
+0:0/5/modulate = Color(0.53571427, 0.67857146, 0.75, 1)
+0:0/6 = 6
+0:0/6/texture_origin = Vector2i(0, 30)
+0:0/6/modulate = Color(0.44285715, 0.6142857, 0.7, 1)
+0:0/7 = 7
+0:0/7/texture_origin = Vector2i(0, 30)
+0:0/7/modulate = Color(0.35000002, 0.55, 0.65, 1)
+0:0/8 = 8
+0:0/8/texture_origin = Vector2i(0, 30)
+0:0/8/modulate = Color(1, 0.54, 1, 1)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_amuas"]
+texture = ExtResource("6_af2jl")
+texture_region_size = Vector2i(80, 96)
+0:0/next_alternative_id = 9
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 30)
+0:0/1 = 1
+0:0/1/texture_origin = Vector2i(0, 30)
+0:0/1/modulate = Color(0.9071429, 0.9357143, 0.95, 1)
+0:0/2 = 2
+0:0/2/texture_origin = Vector2i(0, 30)
+0:0/2/modulate = Color(0.8142857, 0.87142855, 0.9, 1)
+0:0/3 = 3
+0:0/3/texture_origin = Vector2i(0, 30)
+0:0/3/modulate = Color(0.7214286, 0.80714285, 0.85, 1)
+0:0/4 = 4
+0:0/4/texture_origin = Vector2i(0, 30)
+0:0/4/modulate = Color(0.6285714, 0.7428571, 0.79999995, 1)
+0:0/5 = 5
+0:0/5/texture_origin = Vector2i(0, 30)
+0:0/5/modulate = Color(0.53571427, 0.67857146, 0.75, 1)
+0:0/6 = 6
+0:0/6/texture_origin = Vector2i(0, 30)
+0:0/6/modulate = Color(0.44285715, 0.6142857, 0.7, 1)
+0:0/7 = 7
+0:0/7/texture_origin = Vector2i(0, 30)
+0:0/7/modulate = Color(0.35000002, 0.55, 0.65, 1)
+0:0/8 = 8
+0:0/8/texture_origin = Vector2i(0, 30)
+0:0/8/modulate = Color(1, 0.54, 1, 1)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4xscr"]
+texture = ExtResource("7_rotcg")
+texture_region_size = Vector2i(80, 96)
+0:0/next_alternative_id = 9
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 30)
+0:0/1 = 1
+0:0/1/texture_origin = Vector2i(0, 30)
+0:0/1/modulate = Color(0.9071429, 0.9357143, 0.95, 1)
+0:0/2 = 2
+0:0/2/texture_origin = Vector2i(0, 30)
+0:0/2/modulate = Color(0.8142857, 0.87142855, 0.9, 1)
+0:0/3 = 3
+0:0/3/texture_origin = Vector2i(0, 30)
+0:0/3/modulate = Color(0.7214286, 0.80714285, 0.85, 1)
+0:0/4 = 4
+0:0/4/texture_origin = Vector2i(0, 30)
+0:0/4/modulate = Color(0.6285714, 0.7428571, 0.79999995, 1)
+0:0/5 = 5
+0:0/5/texture_origin = Vector2i(0, 30)
+0:0/5/modulate = Color(0.53571427, 0.67857146, 0.75, 1)
+0:0/6 = 6
+0:0/6/texture_origin = Vector2i(0, 30)
+0:0/6/modulate = Color(0.44285715, 0.6142857, 0.7, 1)
+0:0/7 = 7
+0:0/7/texture_origin = Vector2i(0, 30)
+0:0/7/modulate = Color(0.35000002, 0.55, 0.65, 1)
+0:0/8 = 8
+0:0/8/texture_origin = Vector2i(0, 30)
+0:0/8/modulate = Color(1, 0.54, 1, 1)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pttc0"]
+texture = ExtResource("8_0v1b7")
+texture_region_size = Vector2i(80, 96)
+0:0/next_alternative_id = 9
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, 30)
+0:0/1 = 1
+0:0/1/texture_origin = Vector2i(0, 30)
+0:0/1/modulate = Color(0.9071429, 0.9357143, 0.95, 1)
+0:0/2 = 2
+0:0/2/texture_origin = Vector2i(0, 30)
+0:0/2/modulate = Color(0.8142857, 0.87142855, 0.9, 1)
+0:0/3 = 3
+0:0/3/texture_origin = Vector2i(0, 30)
+0:0/3/modulate = Color(0.7214286, 0.80714285, 0.85, 1)
+0:0/4 = 4
+0:0/4/texture_origin = Vector2i(0, 30)
+0:0/4/modulate = Color(0.6285714, 0.7428571, 0.79999995, 1)
+0:0/5 = 5
+0:0/5/texture_origin = Vector2i(0, 30)
+0:0/5/modulate = Color(0.53571427, 0.67857146, 0.75, 1)
+0:0/6 = 6
+0:0/6/texture_origin = Vector2i(0, 30)
+0:0/6/modulate = Color(0.44285715, 0.6142857, 0.7, 1)
+0:0/7 = 7
+0:0/7/texture_origin = Vector2i(0, 30)
+0:0/7/modulate = Color(0.35000002, 0.55, 0.65, 1)
+0:0/8 = 8
+0:0/8/texture_origin = Vector2i(0, 30)
+0:0/8/modulate = Color(1, 0.54, 1, 1)
+
+[resource]
+tile_shape = 1
+tile_layout = 5
+tile_size = Vector2i(64, 32)
+sources/0 = SubResource("TileSetAtlasSource_d3uf4")
+sources/1 = SubResource("TileSetAtlasSource_h6ipt")
+sources/2 = SubResource("TileSetAtlasSource_j1li3")
+sources/3 = SubResource("TileSetAtlasSource_s4jny")
+sources/4 = SubResource("TileSetAtlasSource_weeju")
+sources/5 = SubResource("TileSetAtlasSource_amuas")
+sources/6 = SubResource("TileSetAtlasSource_4xscr")
+sources/7 = SubResource("TileSetAtlasSource_pttc0")

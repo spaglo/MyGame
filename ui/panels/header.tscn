@@ -1,0 +1,358 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://ui/panels/header.gd" id="0_script"]
+[ext_resource type="Theme" path="res://ui/frontier.tres" id="1_frontier"]
+[ext_resource type="Texture2D" path="res://art/icons/crest.png" id="2_crest"]
+[ext_resource type="Texture2D" path="res://art/icons/food.png" id="3_food"]
+[ext_resource type="Texture2D" path="res://art/icons/wood.png" id="4_wood"]
+[ext_resource type="Texture2D" path="res://art/icons/people.png" id="5_people"]
+[ext_resource type="Texture2D" path="res://art/icons/castle.png" id="6_castle"]
+[ext_resource type="Texture2D" path="res://art/icons/sun.png" id="7_sun"]
+
+[node name="Header" type="Panel"]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 83
+script = ExtResource("0_script")
+theme = ExtResource("1_frontier")
+texture_filter = 1
+theme_type_variation = &"TopBand"
+
+[node name="Crest" type="TextureRect" parent="."]
+offset_left = 23
+offset_top = 13
+offset_right = 77
+offset_bottom = 67
+mouse_filter = 2
+texture = ExtResource("2_crest")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="."]
+offset_left = 88
+offset_top = 9
+offset_right = 322
+offset_bottom = 48
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_colors/font_color = Color(0.9608, 0.8039, 0.4784, 1)
+theme_override_font_sizes/font_size = 29
+text = "Пограничный лес"
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="."]
+offset_left = 90
+offset_top = 47
+offset_right = 305
+offset_bottom = 69
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+theme_override_font_sizes/font_size = 13
+text = "ОБОРОНА ГОРОДА"
+vertical_alignment = 1
+
+[node name="Resources" type="HBoxContainer" parent="."]
+anchor_left = 0
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = 324
+offset_top = 0
+offset_right = -388
+offset_bottom = 80
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Food" type="Control" parent="Resources"]
+mouse_filter = 2
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Divider" type="ColorRect" parent="Resources/Food"]
+offset_left = 0
+offset_top = 19
+offset_right = 1
+offset_bottom = 62
+mouse_filter = 2
+color = Color(0.2118, 0.3137, 0.3451, 1)
+
+[node name="Icon" type="TextureRect" parent="Resources/Food"]
+offset_left = 17
+offset_top = 20
+offset_right = 55
+offset_bottom = 58
+mouse_filter = 2
+texture = ExtResource("3_food")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Resources/Food"]
+offset_left = 65
+offset_top = 10
+offset_right = 175
+offset_bottom = 32
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+theme_override_font_sizes/font_size = 15
+text = "Еда"
+vertical_alignment = 1
+
+[node name="Line" type="HBoxContainer" parent="Resources/Food"]
+offset_left = 65
+offset_top = 28
+offset_right = 175
+offset_bottom = 64
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Value" type="Label" parent="Resources/Food/Line"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 25
+text = "45"
+vertical_alignment = 1
+
+[node name="Change" type="Label" parent="Resources/Food/Line"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.6, 0.4706, 1)
+theme_override_font_sizes/font_size = 15
+text = "-4.8"
+vertical_alignment = 1
+
+[node name="Wood" type="Control" parent="Resources"]
+mouse_filter = 2
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Divider" type="ColorRect" parent="Resources/Wood"]
+offset_left = 0
+offset_top = 19
+offset_right = 1
+offset_bottom = 62
+mouse_filter = 2
+color = Color(0.2118, 0.3137, 0.3451, 1)
+
+[node name="Icon" type="TextureRect" parent="Resources/Wood"]
+offset_left = 17
+offset_top = 20
+offset_right = 55
+offset_bottom = 58
+mouse_filter = 2
+texture = ExtResource("4_wood")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Resources/Wood"]
+offset_left = 65
+offset_top = 10
+offset_right = 175
+offset_bottom = 32
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+theme_override_font_sizes/font_size = 15
+text = "Дерево"
+vertical_alignment = 1
+
+[node name="Line" type="HBoxContainer" parent="Resources/Wood"]
+offset_left = 65
+offset_top = 28
+offset_right = 175
+offset_bottom = 64
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Value" type="Label" parent="Resources/Wood/Line"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 25
+text = "65"
+vertical_alignment = 1
+
+[node name="Change" type="Label" parent="Resources/Wood/Line"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.6471, 0.8863, 0.6078, 1)
+theme_override_font_sizes/font_size = 15
+text = ""
+vertical_alignment = 1
+
+[node name="People" type="Control" parent="Resources"]
+mouse_filter = 2
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Divider" type="ColorRect" parent="Resources/People"]
+offset_left = 0
+offset_top = 19
+offset_right = 1
+offset_bottom = 62
+mouse_filter = 2
+color = Color(0.2118, 0.3137, 0.3451, 1)
+
+[node name="Icon" type="TextureRect" parent="Resources/People"]
+offset_left = 17
+offset_top = 20
+offset_right = 55
+offset_bottom = 58
+mouse_filter = 2
+texture = ExtResource("5_people")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Resources/People"]
+offset_left = 65
+offset_top = 10
+offset_right = 175
+offset_bottom = 32
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+theme_override_font_sizes/font_size = 15
+text = "Население"
+vertical_alignment = 1
+
+[node name="Line" type="HBoxContainer" parent="Resources/People"]
+offset_left = 65
+offset_top = 28
+offset_right = 175
+offset_bottom = 64
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Value" type="Label" parent="Resources/People/Line"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 25
+text = "6"
+vertical_alignment = 1
+
+[node name="Castle" type="Control" parent="Resources"]
+mouse_filter = 2
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Divider" type="ColorRect" parent="Resources/Castle"]
+offset_left = 0
+offset_top = 19
+offset_right = 1
+offset_bottom = 62
+mouse_filter = 2
+color = Color(0.2118, 0.3137, 0.3451, 1)
+
+[node name="Icon" type="TextureRect" parent="Resources/Castle"]
+offset_left = 17
+offset_top = 20
+offset_right = 55
+offset_bottom = 58
+mouse_filter = 2
+texture = ExtResource("6_castle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Resources/Castle"]
+offset_left = 65
+offset_top = 10
+offset_right = 175
+offset_bottom = 32
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+theme_override_font_sizes/font_size = 15
+text = "Замок"
+vertical_alignment = 1
+
+[node name="Line" type="HBoxContainer" parent="Resources/Castle"]
+offset_left = 65
+offset_top = 28
+offset_right = 175
+offset_bottom = 64
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Value" type="Label" parent="Resources/Castle/Line"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 25
+text = "300 / 300"
+vertical_alignment = 1
+
+[node name="Sun" type="TextureRect" parent="."]
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -381
+offset_top = 18
+offset_right = -341
+offset_bottom = 58
+mouse_filter = 2
+texture = ExtResource("7_sun")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Day" type="Label" parent="."]
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -334
+offset_top = 10
+offset_right = -208
+offset_bottom = 47
+mouse_filter = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 23
+text = "День 1 / 12"
+vertical_alignment = 1
+
+[node name="Phase" type="ProgressBar" parent="."]
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -332
+offset_top = 52
+offset_right = -224
+offset_bottom = 57
+mouse_filter = 2
+step = 0.001
+max_value = 1.0
+show_percentage = false
+
+[node name="Pause" type="Button" parent="."]
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -204
+offset_top = 17
+offset_right = -77
+offset_bottom = 63
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ActionButton"
+theme_override_font_sizes/font_size = 16
+text = "Начать"
+metadata/action = "pause"
+
+[node name="Speed" type="Button" parent="."]
+anchor_left = 1
+anchor_top = 0
+anchor_right = 1
+anchor_bottom = 0
+offset_left = -69
+offset_top = 17
+offset_right = -21
+offset_bottom = 63
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "1×"
+metadata/action = "speed"

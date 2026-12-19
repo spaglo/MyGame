@@ -1,26 +1,34 @@
 extends Node2D
 
 signal clicked(cell: Vector2i)
-signal cancelled
 
 const Game = preload("res://sim/game.gd")
-const ATLAS = preload("res://art/terrain/atlas.png")
-const BACKDROP := 9
+const Layout = preload("res://sim/layout.gd")
+const BUILDINGS := {
+	"castle": preload("res://actors/buildings/castle.tscn"),
+	"farm": preload("res://actors/buildings/farm.tscn"),
+	"lodge": preload("res://actors/buildings/lodge.tscn"),
+	"barracks": preload("res://actors/buildings/barracks.tscn")
+}
 const DIAMOND := [Vector2(0, -16), Vector2(32, 0), Vector2(0, 16), Vector2(-32, 0), Vector2(0, -16)]
 const EMPTY := Vector2i(-200, -200)
-const SPRITE_OFFSET := Vector2(-48, -86)
 
+@onready var ground: TileMapLayer = $Ground
+@onready var objects: Node2D = $Objects/Buildings
+@onready var camera: Camera2D = $Camera
+@onready var markings: Node2D = $Markings
+@onready var effects: Node2D = $Effects
+@onready var cursor: Node2D = $Cursor
+@onready var units = $Units
+@onready var _default_zoom := camera.zoom
+@onready var _default_view := camera.position
 var game: Game
 var selected := ""
 var hover := EMPTY
-var ground := TileMapLayer.new()
-var objects := Node2D.new()
-var camera := Camera2D.new()
-var markings := Node2D.new()
-var effects := Node2D.new()
-var cursor := Node2D.new()
 var structures := {}
-var trees := {}
+var _placed := {}
+var _ghost: Sprite2D
+var _ghost_kind := ""
 var motes: Array[Vector2] = []
 var road: Array[Vector3] = []
 var time := 0.0
@@ -30,24 +38,56 @@ var raid_flash := 0.0
 
 
 func _ready() -> void:
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	var tiles := TileSet.new()
-	tiles.tile_size = Vector2i(64, 32)
-	tiles.tile_shape = TileSet.TILE_SHAPE_ISOMETRIC
-	tiles.tile_layout = TileSet.TILE_LAYOUT_DIAMOND_DOWN
-	var atlas := TileSetAtlasSource.new()
-	atlas.texture = ATLAS
-	atlas.texture_region_size = tiles.tile_size
-	for i in 8:
-		atlas.create_tile(Vector2i(i, 0))
-	tiles.add_source(atlas, 0)
-	ground.tile_set = tiles
-	objects.y_sort_enabled = true
-	for layer in [ground, markings, objects, effects, cursor, camera]:
-		add_child(layer)
 	markings.draw.connect(_draw_markings)
 	effects.draw.connect(_draw_effects)
 	cursor.draw.connect(_draw_cursor)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7894
+	for i in 110:
+		motes.append(Vector2(rng.randf_range(-310, 310), rng.randf_range(-186, 152)))
+	for i in range(-5, 72):
+		for j in 3:
+			road.append(Vector3(sin(i * 0.08) * 7 + rng.randf_range(-7, 7), i, rng.randf_range(1, 4)))
+
+
+func read_layout(rules: Resource) -> Layout:
+	var map := Layout.new()
+	for cell in ground.get_used_cells():
+		if not Rect2i(0, 0, rules.grid_size, rules.grid_size).has_point(cell):
+			continue
+		var data := ground.get_cell_tile_data(cell)
+		if data:
+			map.terrain[cell] = data.get_custom_data("clearing")
+	var castle: Sprite2D = $Objects/Buildings/Castle
+	map.castle = ground.local_to_map(ground.to_local(castle.global_position))
+	if not map.is_clearing(map.castle, rules):
+		push_error("Forest: поставьте Castle на светлую клетку Ground внутри игровой карты.")
+		return null
+	_placed[map.castle] = castle
+	for marker in $ScoutTargets.get_children():
+		if marker is Marker2D:
+			var site := ground.local_to_map(ground.to_local(marker.global_position))
+			if not map.terrain.has(site) or map.is_clearing(site, rules) or site in map.sites:
+				push_error("Forest: %s должен указывать на отдельный участок леса." % marker.name)
+				return null
+			map.sites.append(site)
+	if map.sites.is_empty():
+		push_error("Forest: добавьте Marker2D в ScoutTargets.")
+		return null
+	for node in objects.get_children():
+		if node == castle or not node is Sprite2D:
+			continue
+		var cell := ground.local_to_map(ground.to_local(node.global_position))
+		var kind := ""
+		for key in Game.KINDS:
+			if node.scene_file_path == BUILDINGS[key].resource_path:
+				kind = key
+		if kind == "" or not map.is_clearing(cell, rules) or cell in _placed:
+			push_error("Forest: проверьте тип и клетку начального здания %s." % node.name)
+			return null
+		map.buildings[cell] = kind
+		_placed[cell] = node
+	return map
 
 
 func setup(model: Game) -> void:
@@ -56,44 +96,14 @@ func setup(model: Game) -> void:
 	time = 0.0
 	raid_flash = 0.0
 	hover = EMPTY
-	structures.clear()
-	trees.clear()
-	ground.clear()
-	road.clear()
-	motes.clear()
-	for child in objects.get_children():
-		child.queue_free()
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 7894
-	var grid: int = game.rules.grid_size
-	for y in range(-BACKDROP, grid + BACKDROP):
-		for x in range(-BACKDROP, grid + BACKDROP):
-			var cell := Vector2i(x, y)
-			var city := game.in_city(cell)
-			var variant := rng.randi_range(0, 3) + (0 if city else 4)
-			ground.set_cell(cell, 0, Vector2i(variant, 0))
-			if city:
-				continue
-			var distance := cell.distance_to(game.castle_cell)
-			var choices := [0, 0, 1, 1, 2, 2, 2, 3, 4, 4, 5, 6]
-			if distance < game.rules.radius + 1.1 and x + y > game.castle_cell.x + game.castle_cell.y:
-				choices = [5, 7, 7]
-			var index: int = choices[rng.randi_range(0, choices.size()-1)]
-			var tree := Sprite2D.new()
-			tree.texture = load("res://art/terrain/tree_%d.png" % index)
-			tree.position = _center(cell) + Vector2(rng.randi_range(-5, 5), rng.randi_range(-3, 3))
-			tree.offset = Vector2(0, -30)
-			tree.flip_h = rng.randf() < 0.5
-			var fog := smoothstep(3.3, 10.0, distance)
-			tree.modulate = Color.WHITE.lerp(Color(0.35, 0.55, 0.65), fog) * rng.randf_range(0.91, 1.06)
-			tree.modulate.a = 1.0
-			objects.add_child(tree)
-			trees[cell] = tree
-	for i in 110:
-		motes.append(Vector2(rng.randf_range(-310, 310), rng.randf_range(-186, 152)))
-	for i in range(-5, 72):
-		for j in 3:
-			road.append(Vector3(sin(i * 0.08) * 7 + rng.randf_range(-7, 7), i, rng.randf_range(1, 4)))
+	for sprite in structures.values():
+		if sprite not in _placed.values():
+			sprite.queue_free()
+	structures = _placed.duplicate()
+	for cell in structures:
+		structures[cell].position = _center(cell)
+		structures[cell].show()
+	units.reset()
 	recall()
 	refresh()
 
@@ -103,34 +113,44 @@ func _center(cell: Vector2i) -> Vector2:
 
 
 func recall() -> void:
-	camera.zoom = Vector2.ONE * 2.6
-	camera.position = _center(game.castle_cell) + Vector2(0, 16)
+	camera.zoom = _default_zoom
+	camera.position = _default_view
 	camera.force_update_scroll()
 
 
 func refresh() -> void:
 	for cell in structures.keys():
 		if not game.buildings.has(cell):
-			structures[cell].queue_free()
+			var sprite: Sprite2D = structures[cell]
+			if sprite == _placed.get(cell):
+				sprite.hide()
+			else:
+				sprite.queue_free()
 			structures.erase(cell)
 	for cell in game.buildings:
 		if structures.has(cell):
 			continue
-		var spr := Sprite2D.new()
-		spr.texture = load("res://art/buildings/%s.png" % game.buildings[cell])
+		var spr: Sprite2D = BUILDINGS[game.buildings[cell]].instantiate()
 		spr.position = _center(cell)
-		spr.centered = false
-		spr.offset = SPRITE_OFFSET
 		objects.add_child(spr)
 		structures[cell] = spr
-	for cell in game.corruption:
-		if trees.has(cell):
-			trees[cell].modulate = Color(1.0, 0.54, 1.0)
+	if selected != _ghost_kind:
+		if _ghost:
+			_ghost.queue_free()
+			_ghost = null
+		_ghost_kind = selected
+		if selected != "":
+			_ghost = BUILDINGS[selected].instantiate()
+			_ghost.hide()
+			cursor.add_child(_ghost)
+	$Objects/Trees.set_corruption(game.corruption)
 	markings.queue_redraw()
 	cursor.queue_redraw()
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if game == null:
+		return
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_MIDDLE:
 			dragging = event.pressed
@@ -148,8 +168,6 @@ func _unhandled_input(event: InputEvent) -> void:
 				if selected.is_empty() and not game.buildings.has(cell):
 					cell = _pick_building(cell)
 				clicked.emit(cell)
-			MOUSE_BUTTON_RIGHT:
-				cancelled.emit()
 	elif event is InputEventMouseMotion and dragging:
 		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE):
 			dragging = false
@@ -185,6 +203,7 @@ func _process(delta: float) -> void:
 		cursor.queue_redraw()
 	time += delta
 	raid_flash = maxf(0, raid_flash - delta)
+	units.update_positions(game, structures, ground, fraction)
 	effects.queue_redraw()
 
 
@@ -214,7 +233,9 @@ func _draw_markings() -> void:
 
 
 func _draw_cursor() -> void:
-	if hover == EMPTY or game.result != "" or game == null:
+	if _ghost:
+		_ghost.hide()
+	if hover == EMPTY or game == null or game.result != "":
 		return
 	if selected.is_empty():
 		if game.in_city(hover):
@@ -223,53 +244,14 @@ func _draw_cursor() -> void:
 	var ok := game.can_build(selected, hover).is_empty()
 	var color := Color("fff4a8") if ok else Color("ff7767")
 	_outline(cursor, hover, Color(color, 0.27), color, 1.5)
-	cursor.draw_texture(load("res://art/buildings/%s.png" % selected), _center(hover) + SPRITE_OFFSET, Color(color, 0.76))
-
-
-func _unit(at: Vector2, role: String, phase: float) -> void:
-	var outline := Color("242332")
-	var coat := Color("c8402a") if role == "warrior" else Color("328599")
-	var hat := Color("eab652") if role == "farmer" else Color("965031")
-	if role == "warrior":
-		hat = Color("99acbc")
-	var pos := at.round()
-	var stride := 1 if sin(phase) > 0 else 0
-	effects.draw_rect(Rect2(pos + Vector2(-5, -1), Vector2(10, 2)), Color(0, 0, 0, 0.25))
-	effects.draw_rect(Rect2(pos + Vector2(-3, -4), Vector2(2, 4 - stride)), outline)
-	effects.draw_rect(Rect2(pos + Vector2(1, -4), Vector2(2, 3 + stride)), outline)
-	pos.y -= stride
-	effects.draw_rect(Rect2(pos + Vector2(-4, -10), Vector2(8, 7)), outline)
-	effects.draw_rect(Rect2(pos + Vector2(-3, -8), Vector2(6, 4)), coat)
-	effects.draw_rect(Rect2(pos + Vector2(-3, -13), Vector2(6, 5)), outline)
-	effects.draw_rect(Rect2(pos + Vector2(-2, -11), Vector2(4, 3)), Color("ffcd85"))
-	effects.draw_rect(Rect2(pos + Vector2(-2, -14), Vector2(4, 3)), hat)
-	effects.draw_rect(Rect2(pos + Vector2(-4, -12), Vector2(8, 1)), hat)
-	if role == "warrior":
-		effects.draw_rect(Rect2(pos + Vector2(4, -11), Vector2(1, 7)), Color("e8ece8"))
-		effects.draw_rect(Rect2(pos + Vector2(3, -6), Vector2(3, 1)), Color("fada83"))
-
-
-func _draw_townsfolk() -> void:
-	var assigned := {}
-	for cell in game.buildings:
-		var kind: String = game.buildings[cell]
-		if kind == "castle":
-			continue
-		var spec: Resource = game.rules.buildings[kind]
-		var remaining: int = game.on_duty(spec.role) - assigned.get(spec.role, 0)
-		var count := mini(spec.slots, remaining)
-		assigned[spec.role] = assigned.get(spec.role, 0) + count
-		for i in count:
-			var phase: float = (game.tick + fraction) * 2.0 + i * 2.2 + cell.x
-			var x := roundf(18 * sin(phase))
-			var here := _center(cell) + Vector2(x, 23 - absf(x)*0.45)
-			_unit(here, spec.role, phase * 7)
+	_ghost.position = _center(hover)
+	_ghost.modulate = Color(color, 0.76)
+	_ghost.show()
 
 
 func _draw_effects() -> void:
 	if game == null:
 		return
-	_draw_townsfolk()
 	var center := _center(game.castle_cell)
 	for i in motes.size():
 		var a := sin(time * 1.3 + i * 0.73)
@@ -286,15 +268,12 @@ func _draw_effects() -> void:
 	if not game.expedition.is_empty():
 		var e := game.expedition
 		var route: Array = e.path
-		var ratio: float = 1 - absf(1 - 2 * (e.duration - e.eta + fraction) / e.duration)
-		var step := clampf(ratio * (route.size() - 1), 0, route.size() - 1)
 		for i in range(1, route.size()):
 			var start := _center(route[i - 1])
 			var end := _center(route[i])
 			effects.draw_dashed_line(start, end, Color("ffe198"), 1.5, 4.0)
-		var here := _center(route[floori(step)]).lerp(_center(route[ceili(step)]), fmod(step, 1.0))
+		var here: Vector2 = units.scout_position
 		effects.draw_arc(here, 7.0, 0, TAU, 16, Color("ffe198"), 1.5)
-		_unit(here, e.role, (game.tick + fraction) * 16)
 	if raid_flash > 0:
 		var from := _center(game.last_raid.origin)
 		var pulse := clampf(raid_flash, 0, 1)

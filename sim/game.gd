@@ -1,11 +1,14 @@
 extends RefCounted
 
 const Director = preload("res://sim/director.gd")
+const Layout = preload("res://sim/layout.gd")
+const EnemyController = preload("res://sim/enemy_controller.gd")
 const DEFAULT_RULES = preload("res://data/building_balance.tres")
 const KINDS := ["farm", "lodge", "barracks"]
 
 var rules: Resource
-var controller: RefCounted
+var controller: EnemyController
+var layout: Layout
 var tick := 0
 var day: int:
 	get: return mini(1 + floori(float(tick) / rules.ticks_per_day), rules.days)
@@ -31,14 +34,15 @@ var _routes := AStarGrid2D.new()
 var _targets: Array[Vector2i] = []
 
 
-func _init(balance: Resource = DEFAULT_RULES, enemy: RefCounted = Director.new()) -> void:
+func _init(balance: Resource = DEFAULT_RULES, enemy: EnemyController = Director.new(), board: Layout = null) -> void:
 	rules = balance
 	controller = enemy
+	layout = board if board != null else Layout.default_map(rules)
 	food = rules.starting_food
 	wood = rules.starting_wood
 	population = rules.population
 	hp = rules.castle_hp
-	castle_cell = Vector2i.ONE * floori(rules.grid_size * 0.5)
+	castle_cell = layout.castle
 	buildings[castle_cell] = "castle"
 	_routes.region = Rect2i(Vector2i.ZERO, Vector2i.ONE * rules.grid_size)
 	_routes.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
@@ -48,15 +52,19 @@ func _init(balance: Resource = DEFAULT_RULES, enemy: RefCounted = Director.new()
 	for y in rules.grid_size:
 		for x in rules.grid_size:
 			var cell := Vector2i(x, y)
-			if not in_city(cell):
+			if not layout.terrain.has(cell):
+				_routes.set_point_solid(cell)
+			elif not layout.terrain[cell]:
 				_routes.set_point_weight_scale(cell, rules.forest_cost)
-	for direction in [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]:
-		_targets.append(castle_cell + direction * int(rules.radius + 2))
+	for cell in layout.buildings:
+		buildings[cell] = layout.buildings[cell]
+		_routes.set_point_solid(cell)
+	_targets.assign(layout.sites)
 	_note("Продержитесь %d дней. Начните с фермы." % rules.days)
 
 
 func in_city(cell: Vector2i) -> bool:
-	return _routes.is_in_boundsv(cell) and cell.distance_squared_to(castle_cell) <= rules.radius ** 2
+	return _routes.is_in_boundsv(cell) and layout.is_clearing(cell, rules)
 
 
 func slots(kind: String) -> int:

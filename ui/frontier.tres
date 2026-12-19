@@ -1,0 +1,127 @@
+[gd_resource type="Theme" load_steps=15 format=3]
+
+[ext_resource type="FontFile" path="res://art/fonts/Alegreya.ttf" id="1_font"]
+
+[sub_resource type="FontVariation" id="Header"]
+base_font = ExtResource("1_font")
+variation_opentype = { 2003265652: 700 }
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+bg_color = Color(0.0627, 0.1333, 0.1686, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3216, 0.3922, 0.3608, 1)
+shadow_color = Color(0.0078, 0.0471, 0.0745, 0.5216)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="Accent"]
+bg_color = Color(0.0627, 0.1333, 0.1686, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6706, 0.5216, 0.3137, 1)
+shadow_color = Color(0.0078, 0.0471, 0.0745, 0.5216)
+shadow_size = 4
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="Band"]
+bg_color = Color(0.0627, 0.1333, 0.1686, 1)
+border_width_bottom = 2
+border_color = Color(0.6706, 0.5216, 0.3137, 1)
+shadow_color = Color(0.0078, 0.0471, 0.0745, 0.5216)
+shadow_size = 3
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="Quest"]
+bg_color = Color(0.051, 0.1255, 0.1608, 0.9373)
+border_width_left = 4
+border_color = Color(0.9608, 0.8039, 0.4784, 1)
+
+[sub_resource type="StyleBoxFlat" id="Normal"]
+bg_color = Color(0.0902, 0.1804, 0.2157, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3216, 0.3922, 0.3608, 1)
+
+[sub_resource type="StyleBoxFlat" id="Hover"]
+bg_color = Color(0.2078, 0.3333, 0.3608, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9608, 0.8039, 0.4784, 1)
+
+[sub_resource type="StyleBoxFlat" id="Pressed"]
+bg_color = Color(0.1882, 0.298, 0.2941, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9608, 0.8039, 0.4784, 1)
+
+[sub_resource type="StyleBoxFlat" id="Action"]
+bg_color = Color(0.9176, 0.7255, 0.3922, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9608, 0.8039, 0.4784, 1)
+
+[sub_resource type="StyleBoxFlat" id="Bright"]
+bg_color = Color(1, 0.8549, 0.5451, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9608, 0.8039, 0.4784, 1)
+
+[sub_resource type="StyleBoxFlat" id="Bar"]
+bg_color = Color(0.3216, 0.3922, 0.3608, 1)
+
+[sub_resource type="StyleBoxFlat" id="Fill"]
+bg_color = Color(0.9608, 0.8039, 0.4784, 1)
+
+[sub_resource type="StyleBoxFlat" id="Trip"]
+bg_color = Color(0.2078, 0.3333, 0.298, 1)
+
+[resource]
+default_font_size = 17
+Panel/styles/panel = SubResource("Panel")
+AccentPanel/base_type = &"Panel"
+AccentPanel/styles/panel = SubResource("Accent")
+TopBand/base_type = &"Panel"
+TopBand/styles/panel = SubResource("Band")
+QuestPanel/base_type = &"Panel"
+QuestPanel/styles/panel = SubResource("Quest")
+Label/colors/font_color = Color(1, 0.9529, 0.8314, 1)
+DisplayLabel/base_type = &"Label"
+DisplayLabel/fonts/font = SubResource("Header")
+Button/styles/normal = SubResource("Normal")
+Button/styles/hover = SubResource("Hover")
+Button/styles/pressed = SubResource("Pressed")
+Button/styles/hover_pressed = SubResource("Pressed")
+ActionButton/base_type = &"Button"
+ActionButton/styles/normal = SubResource("Action")
+ActionButton/styles/hover = SubResource("Bright")
+ActionButton/styles/pressed = SubResource("Bright")
+ProgressBar/styles/background = SubResource("Bar")
+ProgressBar/styles/fill = SubResource("Fill")
+TripBar/base_type = &"ProgressBar"
+TripBar/styles/background = SubResource("Normal")
+TripBar/styles/fill = SubResource("Trip")
+Button/colors/font_color = Color(1, 0.9529, 0.8314, 1)
+Button/colors/font_pressed_color = Color(1, 0.9529, 0.8314, 1)
+Button/colors/font_hover_color = Color(1, 0.9529, 0.8314, 1)
+Button/colors/font_hover_pressed_color = Color(1, 0.9529, 0.8314, 1)
+Button/colors/font_focus_color = Color(1, 0.9529, 0.8314, 1)
+ActionButton/colors/font_color = Color(0.0627, 0.1333, 0.1686, 1)
+ActionButton/colors/font_pressed_color = Color(0.0627, 0.1333, 0.1686, 1)
+ActionButton/colors/font_hover_color = Color(0.0627, 0.1333, 0.1686, 1)
+ActionButton/colors/font_hover_pressed_color = Color(0.0627, 0.1333, 0.1686, 1)
+ActionButton/colors/font_focus_color = Color(0.0627, 0.1333, 0.1686, 1)

@@ -1,11 +1,11 @@
 # MyGame — Пограничный лес
 
-Игровой прототип на Godot 4.7, GDScript и GL Compatibility. Одна партия за город занимает 12 игровых дней, или две минуты на обычной скорости без пауз. Сохраните замок и хотя бы одного жителя до конца последнего набега.
+Игровой прототип на Godot 4.8, GDScript и GL Compatibility. Одна партия за город занимает 12 игровых дней, или две минуты на обычной скорости без пауз. Сохраните замок и хотя бы одного жителя до конца последнего набега.
 
 ## Запуск
 
-- **Windows.** Запустите [Play.cmd](Play.cmd). Скрипт ищет стандартную сборку Godot в `tmp/godot/Godot_v4.7-stable_win64.exe` или `godot.exe` в PATH.
-- **Редактор.** Импортируйте [project.godot](project.godot) в Godot 4.7 и нажмите F5. Для запуска готовой игры не требуется Python.
+- **Windows.** [Edit.cmd](Edit.cmd) открывает главную сцену в редакторе, [Play.cmd](Play.cmd) запускает игру. Оба используют `tmp/godot48/Godot_v4.8-stable_win64.exe` или `godot.exe` из PATH. Бинарные файлы движка в Git не входят.
+- **Другой компьютер.** Импортируйте [project.godot](project.godot) в Godot 4.8 и нажмите F5. Подробнее о [редактировании карты, объектов и интерфейса](docs/editor.md).
 - **Браузер.** Откройте веб-сборку с локального HTTP-сервера. Для распакованного архива выполните `python -m http.server 8137 --bind 127.0.0.1` в папке с `index.html`. Затем откройте [страницу игры](http://127.0.0.1:8137/).
 
 ## Первая партия
@@ -32,7 +32,7 @@
 Используется уточнённый срез из фреймов 5 и 6 [доски Unidraw](https://unidraw.io/app/board/d4bb241f56c7e2f7d49f). [Локальная копия концепции](docs/concept.md) сохраняет и ранние варианты.
 
 - [Модель](sim/game.gd) отвечает за экономику, назначение и смену профессий, голод, маршруты AStarGrid2D, улики, набеги и исход партии. [Контроллер врага](sim/director.gd) выбирает команды по расписанию.
-- [Баланс](data/building_balance.tres) хранит стартовые значения, параметры биома и построек, улики и характеристики противника. [Карта](world/forest.gd) рисует изометрические тайлы 64×32, здания и персонажей. [Интерфейс](ui/hud.gd) и [игровой цикл](main.gd) отделены от правил.
+- [Баланс](data/building_balance.tres) хранит стартовые значения, параметры биома и построек, улики и характеристики противника. [Карта](world/forest.tscn) содержит изометрические слои 64×32, замок и точки разведки. [Интерфейс](ui/hud.tscn) и [игровой цикл](main.gd) отделены от правил.
 - В первой версии действует только один противник. Остальные версии в досье служат для проверки дедукции. Очерёдность четырёх улик фиксирована. Патруль идёт по рассчитанному пути. Набег пока показан коротким эффектом, без отдельных боевых юнитов. Технологии, обозы, дополнительные биомы и сетевой PvP остаются в плане.
 
 ### Пробные параметры
@@ -46,14 +46,15 @@
 В PowerShell из корня проекта укажите путь к Godot. Для экспорта потребуется комплект Web-шаблонов той же версии. Пресет Web использует один поток.
 
 ```powershell
-$godot = '.\tmp\godot\Godot_v4.7-stable_win64_console.exe'
+$godot = '.\tmp\godot48\Godot_v4.8-stable_win64_console.exe'
 & $godot --headless --path . --import
 & $godot --headless --path . --script res://tests/simulation_test.gd
+& $godot --headless --path . --script res://tests/scenes_test.gd
 New-Item -ItemType Directory -Force build/web | Out-Null
 & $godot --headless --path . --export-release Web build/web/index.html
 python -m http.server 8137 --bind 127.0.0.1 --directory build/web
 ```
 
-Исходные PNG уже в репозитории. Скрипты в [tools](tools/) позволяют перерисовать их с помощью Python и Pillow. Для заголовков используется [Alegreya](https://github.com/google/fonts/tree/main/ofl/alegreya) по [SIL Open Font License 1.1](art/fonts/OFL.txt).
+Исходные PNG уже в репозитории. Скрипты в [tools](tools/) позволяют перерисовать здания, рельеф и значки с помощью Python и Pillow. Для заголовков используется [Alegreya](https://github.com/google/fonts/tree/main/ofl/alegreya) по [SIL Open Font License 1.1](art/fonts/OFL.txt).
 
 [Репозиторий GitHub](https://github.com/spaglo/MyGame) · [Инструкции проекта](AGENTS.md)

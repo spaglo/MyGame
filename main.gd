@@ -1,30 +1,41 @@
 extends Node
 
 const Game = preload("res://sim/game.gd")
+const Rules = preload("res://data/rules.gd")
+const EnemyController = preload("res://sim/enemy_controller.gd")
+const Layout = preload("res://sim/layout.gd")
+
+@export var rules: Rules
+@export var enemy_controller: EnemyController
 
 @onready var forest = $Forest
 @onready var hud = $Overlay/HUD
 var game: Game
+var layout: Layout
 var elapsed := 0.0
 
 
 func _ready() -> void:
+	layout = forest.read_layout(rules)
+	if layout == null:
+		set_process(false)
+		set_process_unhandled_key_input(false)
+		hud.hide()
+		return
 	hud.action.connect(_action)
 	forest.clicked.connect(_click_map)
-	forest.cancelled.connect(_cancel)
 	_restart()
 
 
 func _restart() -> void:
-	game = Game.new()
+	game = Game.new(rules, enemy_controller.duplicate(), layout)
 	elapsed = 0.0
 	forest.setup(game)
 	hud.game = game
 	hud.paused = true
 	hud.speed = 1
-	hud.fraction = 0.0
 	forest.fraction = 0.0
-	hud.notice = ""
+	hud.message("")
 	hud.overlay = ""
 	_select("")
 
@@ -42,14 +53,20 @@ func _process(delta: float) -> void:
 			forest.raid_flash = 1.0
 		if game.result != "":
 			hud.overlay = "end"
-			hud.notice = ""
+			hud.message("")
 			_select("")
 		elif previous != game.log.front():
 			hud.message(game.log.front(), game.hunger > 0 or game.raids != raids)
 		forest.refresh()
-	hud.fraction = elapsed / game.rules.tick_seconds
-	forest.fraction = hud.fraction
-	hud.queue_redraw()
+		hud.refresh()
+	forest.fraction = elapsed / game.rules.tick_seconds
+	hud.progress(forest.fraction)
+
+
+func _refresh() -> void:
+	forest.units.speed = 0.0 if hud.paused or hud.overlay != "" else float(hud.speed)
+	hud.refresh()
+	hud.progress(forest.fraction)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -76,13 +93,13 @@ func _select(kind: String) -> void:
 	forest.selected = kind
 	hud.selected = kind
 	forest.refresh()
-	hud.queue_redraw()
+	_refresh()
 
 
 func _cancel() -> void:
 	if game.result == "":
 		hud.overlay = ""
-		hud.notice = ""
+		hud.message("")
 		_select("")
 
 
@@ -99,8 +116,8 @@ func _click_map(cell: Vector2i) -> void:
 	elif game.buildings.has(cell):
 		hud.inspected = cell
 		hud.overlay = "building"
-		hud.notice = ""
-		hud.queue_redraw()
+		hud.message("")
+		_refresh()
 	elif game.in_city(cell):
 		hud.message("Сначала выберите постройку внизу.")
 	else:
@@ -111,7 +128,7 @@ func _action(id: String) -> void:
 	if game.result != "" and id != "restart":
 		return
 	var error := ""
-	hud.notice = ""
+	hud.message("")
 	match id:
 		"restart": _restart()
 		"cancel": _cancel()
@@ -143,4 +160,4 @@ func _action(id: String) -> void:
 				error = game.assign(id.substr(4), delta)
 	if error != "":
 		hud.message(error, true)
-	hud.queue_redraw()
+	_refresh()
