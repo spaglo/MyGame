@@ -6,7 +6,6 @@
 
 - **Windows.** [Edit.cmd](Edit.cmd) открывает главную сцену в редакторе, [Play.cmd](Play.cmd) запускает игру. Оба используют `tmp/godot48/Godot_v4.8-stable_win64.exe` или `godot.exe` из PATH. Бинарные файлы движка в Git не входят.
 - **Другой компьютер.** Импортируйте [project.godot](project.godot) в Godot 4.8 и нажмите F5. Подробнее о [редактировании карты, объектов и интерфейса](docs/editor.md).
-- **Браузер.** Откройте веб-сборку с локального HTTP-сервера. Для распакованного архива выполните `python -m http.server 8137 --bind 127.0.0.1` в папке с `index.html`. Затем откройте [страницу игры](http://127.0.0.1:8137/).
 
 ## Первая партия
 
@@ -49,9 +48,9 @@
 
 В дни 3, 5, 7, 9 и 11 может прийти один свободный житель. Нужны запас от 15 еды и отсутствие голода. Приём стоит 5 еды. При населении от 6 производство должно покрывать ещё один рацион, при меньшем населении достаточно запаса. Предел — 9 жителей.
 
-## Проверка и сборка
+## Проверка в Godot
 
-В PowerShell из корня проекта укажите путь к Godot. Для экспорта потребуется комплект Web-шаблонов той же версии. Пресет Web использует один поток.
+Для плейтеста откройте проект в Godot 4.8 и нажмите **F5**. Игра стартует на паузе. Для автоматической проверки выполните команды в PowerShell из корня проекта. Если движок установлен в другом месте, укажите путь к его консольному файлу в `$godot`.
 
 ```powershell
 $godot = '.\tmp\godot48\Godot_v4.8-stable_win64_console.exe'
@@ -59,9 +58,7 @@ $godot = '.\tmp\godot48\Godot_v4.8-stable_win64_console.exe'
 & $godot --headless --path . --script res://tests/simulation_test.gd
 & $godot --headless --path . --script res://tests/forest_test.gd
 & $godot --headless --path . --script res://tests/scenes_test.gd
-New-Item -ItemType Directory -Force build/web | Out-Null
-& $godot --headless --path . --export-release Web build/web/index.html
-python -m http.server 8137 --bind 127.0.0.1 --directory build/web
+& $godot --headless --path . --quit-after 10
 ```
 
 Исходные PNG уже в репозитории. Скрипты в [tools](tools/) позволяют перерисовать здания, рельеф и значки с помощью Python и Pillow. Для заголовков используется [Alegreya](https://github.com/google/fonts/tree/main/ofl/alegreya) по [SIL Open Font License 1.1](art/fonts/OFL.txt).
