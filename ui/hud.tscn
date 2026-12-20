@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Theme" path="res://ui/frontier.tres" id="1_frontier"]
 [ext_resource type="Script" path="res://ui/hud.gd" id="2_hud"]
@@ -12,6 +12,12 @@
 [ext_resource type="PackedScene" path="res://ui/dialogs/end.tscn" id="10_end"]
 [ext_resource type="PackedScene" path="res://ui/dialogs/dossier.tscn" id="11_dossier"]
 [ext_resource type="PackedScene" path="res://ui/dialogs/journal.tscn" id="12_journal"]
+[ext_resource type="PackedScene" path="res://ui/dialogs/watch.tscn" id="13_watch"]
+
+[ext_resource type="PackedScene" path="res://ui/dialogs/catalog.tscn" id="14_catalog"]
+[ext_resource type="PackedScene" path="res://ui/dialogs/expedition.tscn" id="15_expedition"]
+[ext_resource type="PackedScene" path="res://ui/dialogs/roster.tscn" id="16_roster"]
+[ext_resource type="PackedScene" path="res://ui/dialogs/research.tscn" id="17_research"]
 
 [node name="HUD" type="Control"]
 anchor_left = 0
@@ -46,7 +52,7 @@ mouse_filter = 2
 theme_type_variation = &"DisplayLabel"
 theme_override_colors/font_color = Color(0.9608, 0.8039, 0.4784, 1)
 theme_override_font_sizes/font_size = 24
-text = "Продержитесь 12 дней"
+text = "Продержитесь 20 дней"
 vertical_alignment = 1
 
 [node name="Hint" type="Label" parent="Mission"]
@@ -120,6 +126,17 @@ texture = ExtResource("4_castle")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="Planning" type="Button" parent="Camera"]
+layout_mode = 2
+custom_minimum_size = Vector2(44, 44)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 19
+toggle_mode = true
+text = "V"
+metadata/action = "planning"
+tooltip_text = "План города. Показать участки и проходы"
+
 [node name="Chronicle" type="Button" parent="."]
 offset_left = 22
 offset_top = 197
@@ -131,17 +148,63 @@ theme_override_font_sizes/font_size = 16
 text = "Летопись   •   Поселенцы на 3-й день"
 metadata/action = "journal"
 
+[node name="Watch" type="Button" parent="."]
+offset_left = 22
+offset_top = 248
+offset_right = 406
+offset_bottom = 292
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "Городской дозор  •  G"
+metadata/action = "watch"
+
+[node name="Research" type="Button" parent="."]
+offset_left = 22
+offset_top = 300
+offset_right = 406
+offset_bottom = 344
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "Исследования   •   T"
+metadata/action = "research"
+
+[node name="Morale" type="Button" parent="."]
+offset_left = 22
+offset_top = 352
+offset_right = 406
+offset_bottom = 396
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "Дух  65    •    Все здоровы"
+metadata/action = "roster"
+
 [node name="Danger" type="Label" parent="."]
 offset_left = 22
-offset_top = 246
+offset_top = 399
 offset_right = 405
-offset_bottom = 286
+offset_bottom = 439
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.79, 0.94, 1)
 theme_override_colors/font_outline_color = Color(0.13, 0.05, 0.16, 1)
 theme_override_constants/outline_size = 7
-text = "Нежить у опушки"
+text = "Отряд у опушки"
 visible = false
+
+[node name="Intel" type="Button" parent="."]
+offset_left = 22
+offset_top = 442
+offset_right = 406
+offset_bottom = 501
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.9608, 0.8039, 0.4784, 1)
+text = "Донесение разведки"
+visible = false
+metadata/action = "intel"
 
 [node name="Dock" type="Control" parent="."]
 anchor_left = 0.5
@@ -210,6 +273,26 @@ layout_mode = 2
 visible = false
 
 [node name="Journal" parent="Shade" instance=ExtResource("12_journal")]
+layout_mode = 2
+visible = false
+
+[node name="Watch" parent="Shade" instance=ExtResource("13_watch")]
+layout_mode = 2
+visible = false
+
+[node name="Catalog" parent="Shade" instance=ExtResource("14_catalog")]
+layout_mode = 2
+visible = false
+
+[node name="Expedition" parent="Shade" instance=ExtResource("15_expedition")]
+layout_mode = 2
+visible = false
+
+[node name="Roster" parent="Shade" instance=ExtResource("16_roster")]
+layout_mode = 2
+visible = false
+
+[node name="Research" parent="Shade" instance=ExtResource("17_research")]
 layout_mode = 2
 visible = false
 

@@ -1,378 +1,352 @@
-extends RefCounted
+extends "res://sim/town.gd"
 
-const Director = preload("res://sim/director.gd")
-const Layout = preload("res://sim/layout.gd")
-const EnemyController = preload("res://sim/enemy_controller.gd")
-const Undead = preload("res://sim/undead.gd")
-const Investigation = preload("res://sim/investigation.gd")
-const DEFAULT_RULES = preload("res://data/building_balance.tres")
-const KINDS := ["farm", "lodge", "barracks", "hunting_lodge"]
-const SCOUTS := {"warrior": "barracks", "lumberjack": "lodge", "hunter": "hunting_lodge"}
-
-var rules: Resource
-var controller: EnemyController
-var layout: Layout
-var tick := 0
-var day: int:
-	get: return mini(1 + floori(float(tick) / rules.ticks_per_day), rules.days)
-var food: float
-var wood: float
-var population: int
-var hp: int
-var hunger := 0
-var result := ""
-var last_repair_day := 0
-var castle_cell: Vector2i
-var buildings := {}
-var workers := {"farmer": 0, "lumberjack": 0, "warrior": 0, "hunter": 0}
-var log: Array[String] = []
-var journal: Array[String] = []
-var alerts: Array[String] = []
-var arrivals := 0
-var losses := 0
-var clues: Array[Dictionary] = []
-var investigation := Investigation.new()
-var expedition := {}
-var corruption: Array[Vector2i] = []
-var ward := false
-var undead: Undead
+const Dangers = preload("res://sim/dangers.gd")
+const ALARMS := {"brood":"Гул у опушки", "hunt":"След крупного зверя", "infect":"Опасный источник",
+	"hex":"Тревожные сны", "sabotage":"Диверсия", "recruit":"Вербовка", "oath":"Массовая клятва",
+	"ram":"Таран", "ritual":"Ритуал"}
+var dangers := Dangers.new()
 var _patrol_index := 0
-var _risk := RandomNumberGenerator.new()
-var _ambush := RandomNumberGenerator.new()
 var _power := 0.0
-var _routes := AStarGrid2D.new()
-var _targets: Array[Vector2i] = []
+var _crackdown_used := false
 
 
-func _init(balance: Resource = DEFAULT_RULES, enemy: EnemyController = Director.new(), board: Layout = null, match_seed: int = -1) -> void:
-	rules = balance
-	controller = enemy
-	layout = board if board != null else Layout.default_map(rules)
-	undead = Undead.new(layout, rules.grid_size)
-	if match_seed < 0:
-		match_seed = randi()
-	investigation.rng.seed = match_seed
-	_risk.seed = match_seed ^ 0x5D11
-	_ambush.seed = match_seed ^ 0x76C3
-	food = rules.starting_food
-	wood = rules.starting_wood
-	population = rules.population
-	hp = rules.castle_hp
-	castle_cell = layout.castle
-	buildings[castle_cell] = "castle"
-	_routes.region = Rect2i(Vector2i.ZERO, Vector2i.ONE * rules.grid_size)
-	_routes.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
-	_routes.default_compute_heuristic = AStarGrid2D.HEURISTIC_MANHATTAN
-	_routes.default_estimate_heuristic = AStarGrid2D.HEURISTIC_MANHATTAN
-	_routes.update()
-	for y in rules.grid_size:
-		for x in rules.grid_size:
-			var cell := Vector2i(x, y)
-			if not layout.terrain.has(cell):
-				_routes.set_point_solid(cell)
-			elif not layout.terrain[cell]:
-				_routes.set_point_weight_scale(cell, rules.forest_cost)
-	for cell in layout.buildings:
-		buildings[cell] = layout.buildings[cell]
-		_routes.set_point_solid(cell)
-	_targets.assign(layout.sites)
-	_note("Продержитесь %d дней. Начните с фермы." % rules.days)
+func scout_route(site: int) -> Array[Vector2i]:
+	return grid.route(site)
 
 
-func in_city(cell: Vector2i) -> bool:
-	return _routes.is_in_boundsv(cell) and layout.is_clearing(cell, rules)
-
-
-func slots(kind: String) -> int:
-	return buildings.values().count(kind) * rules.buildings[kind].slots
-
-
-func available() -> int:
-	var free := population
-	for count in workers.values():
-		free -= count
-	return free
-
-
-func on_duty(role: String) -> int:
-	return workers[role] - int(expedition.get("role") == role)
-
-
-func income() -> Vector2:
-	var provisions: float = on_duty("farmer") * rules.buildings.farm.yield_food
-	var timber: float = on_duty("lumberjack") * rules.buildings.lodge.yield_wood * rules.timber_bonus
-	# Сбор валежника оставляет возможность восстановить лесозаготовку.
-	if slots("lodge") == 0 and wood < maxi(rules.buildings.farm.wood, rules.buildings.lodge.wood):
-		timber += available() * rules.salvage_rate
-	return Vector2(provisions - population * rules.ration, timber)
-
-
-func can_build(kind: String, cell: Vector2i) -> String:
-	if result != "" or kind not in KINDS:
-		return "Строительство недоступно."
-	if not in_city(cell):
-		return "Выберите клетку на поляне."
-	if buildings.has(cell):
-		return "Эта клетка занята."
-	if cell in expedition.get("path", []):
-		return "Здесь проходит разведчик. Дождитесь его возвращения."
-	var spec: Resource = rules.buildings[kind]
-	if wood < spec.wood:
-		return "Не хватает дерева."
-	if food < spec.food:
-		return "Не хватает еды."
-	return ""
-
-
-func build(kind: String, cell: Vector2i) -> String:
-	var error := can_build(kind, cell)
-	if not error.is_empty():
-		return error
-	var spec: Resource = rules.buildings[kind]
-	wood -= spec.wood
-	food -= spec.food
-	buildings[cell] = kind
-	_routes.set_point_solid(cell)
-	undead.building_changed(cell, true)
-	_note("Готово • %s. Назначьте работников." % spec.title)
-	return ""
-
-
-func demolish(cell: Vector2i) -> String:
-	if result != "" or not buildings.has(cell) or cell == castle_cell:
-		return "Разбор недоступен."
-	var kind: String = buildings[cell]
-	var spec: Resource = rules.buildings[kind]
-	if expedition.get("role") == spec.role and slots(kind) == spec.slots:
-		return "Дождитесь возвращения разведчика."
-	buildings.erase(cell)
-	_routes.set_point_solid(cell, false)
-	undead.building_changed(cell, false)
-	workers[spec.role] = mini(workers[spec.role], slots(kind))
-	wood += floori(spec.wood * 0.5)
-	_note("Здание разобрано. Возвращена половина дерева.")
-	return ""
-
-
-func assign(role: String, delta: int) -> String:
-	if result != "" or not workers.has(role) or absi(delta) != 1:
-		return "Назначение недоступно."
-	if delta < 0 and on_duty(role) <= 0:
-		return "Нет работников в городе."
-	if delta > 0:
-		if available() == 0:
-			return "Свободных жителей нет."
-		for kind in KINDS:
-			var spec: Resource = rules.buildings[kind]
-			if spec.role == role and workers[role] >= slots(kind):
-				return "Нет мест. Нужна постройка «%s»." % spec.title
-	workers[role] += delta
-	return ""
-
-
-func hypotheses() -> Array:
-	var remaining := Array(rules.hypotheses)
-	for clue in clues:
-		remaining = remaining.filter(func(name): return name in clue.candidates)
-	return remaining
-
-
-func scout_time(role: String, path: Array) -> int:
+func scout_time(role: String, path: Array, id := 0) -> int:
+	if path.is_empty():
+		return 0
 	var length := 0.0
 	var trails := role == "hunter" or on_duty("hunter") > 0
 	for cell in path.slice(1):
 		if trails and not layout.terrain[cell]:
 			length += minf(rules.trail_cost, rules.forest_cost)
 		else:
-			length += _routes.get_point_weight_scale(cell)
-	var spec: Resource = rules.buildings[SCOUTS[role]]
-	return maxi(2, ceili(2 * length / spec.scouting))
+			length += grid.paths.get_point_weight_scale(cell)
+	var spec: Resource = rules.buildings[POSTS[role]]
+	var p := people.person(id)
+	var bonus := 1 if studies.learned("lore") else 0
+	if p:
+		bonus += int(p.trait_name == "Следопыт") + int(p.trips >= 2)
+	if path.size() == 2:
+		return maxi(2, 4 - bonus - int(role == "host"))
+	return maxi(3, ceili(2 * length / (Layout.DIV * spec.scouting)) - bonus)
 
 
-func scout_route() -> Array[Vector2i]:
-	var target := _targets[clues.size() % _targets.size()]
-	return _routes.get_id_path(castle_cell, target)
+# Прогноз по текущим ставкам. Смена дня, вооружения или настроения
+# во время выхода может изменить фактическую недополученную добычу.
+func missed_work(party: Array, duration: int) -> Dictionary:
+	var missed := {"food":0.0, "wood":0.0, "guard":0, "posts":[]}
+	var rates := yields_per_worker()
+	for id in party:
+		var resident := people.person(id)
+		match resident.role:
+			"farmer": missed.food += rates.x * resident.output() * duration
+			"lumberjack": missed.wood += rates.y * resident.output() * duration
+			"warrior": missed.guard += guard_strength()
+			_: missed.posts.append(resident.role)
+	return missed
 
 
-func scout(role: String) -> String:
+func scout_profile(id: int, site: int, paired: bool) -> Dictionary:
+	var p := people.person(id)
+	if not p or not p.can_travel() or site < 0 or site > Layout.CITY:
+		return {}
+	var path := scout_route(site)
+	var group := [p.id]
+	var partner := people.person(p.friend)
+	if paired:
+		if not partner or not partner.can_travel():
+			return {}
+		group.append(partner.id)
+	if watch.subject in group:
+		return {}
+	var length := scout_time(p.role, path, id)
+	var expert: bool = p.role in Evidence.SPECIALISTS[site] or p.trips >= 3
+	var skills: Array[String] = []
+	for member in group:
+		var role := people.person(member).role
+		if role in Evidence.SPECIALISTS[site] and role not in skills:
+			skills.append(role)
+	var cost: int = (0 if site == Layout.CITY else rules.scout_food) * group.size()
+	var danger: float = [1.0, 1.0, 1.5, 0.4, 0.0][site]
+	var risk: float = rules.buildings[POSTS[p.role]].death_chance * danger
+	if p.mood < 35:
+		risk *= 1.5
+	if paired:
+		expert = expert or partner.role in Evidence.SPECIALISTS[site] or partner.trips >= 3
+		risk *= 0.5
+	risk = clampf(risk, 0.0, 1.0)
+	# Риск гибели и опасность засады — два разных события.
+	var names := p.title + (" и " + partner.title if paired else "")
+	return {"lead":id, "role":p.role, "party":group, "paired":paired, "site":site, "name":names,
+		"path":path, "risk":risk, "expert":expert, "skills":skills, "missed":missed_work(group,length), "food":cost, "duration":length, "eta":length, "reached":false}
+
+
+func dispatch(id: int, site: int, paired := false) -> String:
 	if result != "" or not expedition.is_empty():
 		return "Дождитесь возвращения разведчика."
-	if clues.size() >= rules.clues.size():
-		return "Все следы изучены."
-	if not SCOUTS.has(role) or on_duty(role) < 1:
-		return "Сначала назначьте жителя на эту должность."
-	if food < rules.scout_food:
+	if site < 0 or site > Layout.CITY:
+		return "Укажите место поисков."
+	var profile := scout_profile(id, site, paired)
+	if profile.is_empty():
+		return "Выберите здорового работника на посту и доступного напарника." if paired else "Выберите здорового работника на посту."
+	if profile.path.is_empty():
+		return "Нет прохода к месту поисков. Оставьте ворота или разберите здание."
+	if tick + profile.duration > end_tick:
+		return "До конца обороны отряд не вернётся."
+	if food < profile.food:
 		return "Не хватает еды для вылазки."
-	var path := scout_route()
-	if path.is_empty():
-		return "Все выходы из замка застроены. Освободите проход."
-	var duration := scout_time(role, path)
-	food -= rules.scout_food
-	expedition = {
-		"role": role, "path": path, "eta": duration, "duration": duration,
-		"trace": investigation.next_trace(), "reached": false,
-	}
-	_note("Разведчик ушёл в лес.")
+	food -= profile.food
+	for member in profile.party:
+		people.person(member).duty = "scout"
+	profile.trace = investigation.next_trace()
+	expedition = profile
+	_note("Поиск • %s. В пути — %s." % [Layout.SITES[site], profile.name])
 	return ""
+
+
+func _gather_rumours() -> String:
+	# У слухов нет флага истинности. Если клятва уже дана, в паре упоминаний
+	# есть один её носитель. На пустом месте слухи тоже возможны.
+	suspects.clear()
+	if people.roster.size() < 2:
+		return ""
+	var start := posmod(match_number + tick, population)
+	for i in population:
+		var resident := people.roster[(start + i) % population]
+		if resident.oath:
+			suspects.append(resident.id)
+			break
+	for i in population:
+		var resident := people.roster[(start + i) % population]
+		if resident.id not in suspects:
+			suspects.append(resident.id)
+		if suspects.size() == 2:
+			break
+	suspects.sort()
+	return "В разговорах упоминались %s и %s. Проверить можно в списке жителей (R)." % [
+		people.person(suspects[0]).title, people.person(suspects[1]).title]
 
 
 func _advance_scout() -> void:
 	if expedition.is_empty():
 		return
 	expedition.eta -= 1
-	var role: String = expedition.role
-	var spec: Resource = rules.buildings[SCOUTS[role]]
+	var lead := people.person(expedition.lead)
 	if not expedition.reached and expedition.eta * 2 <= expedition.duration:
 		expedition.reached = true
-		if _risk.randf() < spec.death_chance:
-			workers[role] -= 1
-			population -= 1
-			losses += 1
-			expedition.clear()
-			_note("%s погиб в лесу. Участок можно проверить снова." % spec.scout_name, true)
+		if _risk.randf() < expedition.risk:
+			_lose(lead, "Гибель в разведке. Участок можно проверить снова.")
 			return
-		if expedition.trace.is_empty() and controller.reacts_to_discovery() and _ambush.randf() < rules.discovery_chance:
+		if controller.identity() == "Хищник" and dangers.ambushed(self):
+			return
+		if (expedition.site != Layout.CITY and expedition.trace.is_empty()
+				and _ambush.randf() < rules.discovery_chance and controller.try_ambush(tick, rules)):
 			_spawn_enemy(expedition.path.back(), true)
 	if expedition.eta > 0:
 		return
-	var report: Dictionary = expedition.trace
-	var real := report.is_empty()
-	if real:
-		report = rules.clues[clues.size()].duplicate(true)
-		clues.append(report)
-	report.tick = tick
-	report.cell = expedition.path.back()
-	report.source = spec.scout_name
-	investigation.record(report, real)
-	expedition.clear()
-	_note(("Новая улика • " if real else "Ложный след • ") + report.title, true)
+	var before := investigation.reports.size()
+	var report := investigation.record(expedition, controller.identity(), tick)
+	var repeat := before == investigation.reports.size()
+	var supplies := ""
+	if expedition.site == Layout.CITY:
+		report.rumour = _gather_rumours()
+		if report.rumour != "":
+			_note(report.rumour, true)
+	if expedition.site == 2 and not repeat and expedition.trace.is_empty():
+		wood += 9
+		food += 4
+		resin += 1
+		supplies = " Найдены смола, 9 дерева и 4 еды."
+	for id in expedition.party:
+		var member := people.person(id)
+		member.trips += 1
+		member.adjust(6 if expedition.paired else 2)
+	_return_party()
+	var header := "Повторный осмотр" if repeat else "Новая улика"
+	_note("%s • %s.%s" % [header, report.title, supplies], true, "Разобрать находки можно в досье (E).")
 
 
-func repair() -> String:
-	if result != "" or hp >= rules.castle_hp:
-		return "Замок цел."
-	if day == last_repair_day:
-		return "Следующий ремонт возможен завтра."
-	if wood < rules.repair_cost:
-		return "Не хватает дерева для ремонта."
-	wood -= rules.repair_cost
-	hp = mini(rules.castle_hp, hp + rules.repair_hp)
-	last_repair_day = day
-	_note("Стены замка отремонтированы.")
-	return ""
+func tag_report(index: int, label: String) -> String:
+	if result != "":
+		return "Партия завершена."
+	var previous: String = investigation.reports[index].label if index >= 0 and index < investigation.reports.size() else ""
+	var error := investigation.mark(index, label, rules.hypotheses)
+	if error.is_empty() and label != previous:
+		var old := previous if previous != "" else "без отметки"
+		var current := label if label != "" else "без отметки"
+		_note("Улика «%s» • %s → %s." % [investigation.reports[index].title, old, current])
+	return error
+
+
+func set_hypothesis(label: String) -> String:
+	if result != "":
+		return "Партия завершена."
+	var error := investigation.adopt(label, rules.hypotheses)
+	if error.is_empty():
+		_note("Рабочая версия • " + label if label != "" else "Рабочая версия снята.")
+	return error
+
+
+func protection_price() -> int:
+	if prepared != "":
+		return rules.switch_wood
+	return rules.crackdown_wood if investigation.hypothesis == "Культ" else rules.ward_wood
 
 
 func counter() -> String:
-	if result != "" or ward:
-		return "Оберег уже установлен."
-	if hypotheses().size() != 1:
-		return "Соберите улики и определите угрозу."
+	var theory := investigation.hypothesis
+	if result != "" or theory.is_empty() or not investigation.count(theory):
+		return "Выберите улику, отметьте угрозу и примите версию."
+	if prepared == theory:
+		return "Эта защита уже действует."
 	if on_duty("warrior") < 1:
 		return "Нужен воин в городе."
-	if wood < rules.ward_wood:
-		return "Не хватает дерева для оберега."
-	wood -= rules.ward_wood
-	ward = true
-	_note("Оберег защищает город от нежити.")
+	var price := protection_price()
+	if wood < price:
+		return "Не хватает дерева для подготовки."
+	wood -= price
+	prepared = theory
+	watch.exposed = prepared == "Культ"
+	if watch.exposed and not _crackdown_used:
+		_crackdown_used = true
+		_note("Облава завершена. Освобождено жителей — %d." % _release(2))
+	else:
+		_note("Подготовлено • %s. Потрачено дерева — %d." % [Evidence.GUIDES[prepared][0], price])
+	return ""
+
+
+func towers() -> Array[Vector2i]:
+	var active: Array[Vector2i] = []
+	var n := on_duty("archer")
+	if n > 0:
+		for pivot in buildings:
+			if buildings[pivot] == "tower":
+				active.append(pivot)
+				if active.size() == n:
+					break
+	return active
+
+
+# Сводка сообщает о наблюдаемом действии. Чужая метка не подсказывает ответ.
+func warning() -> Dictionary:
+	var intel := investigation.last_intel
+	var info := controller.forecast(tick)
+	if info.is_empty() or tick >= info.tick:
+		return {}
+	if watch.exposed and info.kind == "oath":
+		info = controller.forecast(info.tick)
+		if info.is_empty():
+			return {}
+	var sentinel: bool = on_duty("archer") and info.kind in ["brood","hunt","ram","ritual"] and info.tick - tick <= 12
+	if not sentinel:
+		if intel < 0:
+			return {}
+		# После двух разных изученных мест разведчик поддерживает связь
+		# при выбранной версии. Проверка не сравнивает метку с тайным врагом.
+		var label := investigation.hypothesis
+		if label.is_empty() or investigation.count(label) == 0:
+			return {}
+		var continuous := investigation.files(label) >= 2
+		if not continuous and controller.forecast(intel).get("tick", -1) != info.tick:
+			return {}
+	info.departure = info.tick - tick
+	if info.has("site"):
+		info.arrival = info.departure + undead.travel_time(_targets[info.site % _targets.size()])
+	return info
+
+
+func block_trail() -> String:
+	var info := warning()
+	if result != "" or info.get("kind") != "ram" or barrier:
+		return "Нет подходящей цели для завала."
+	if on_duty("warrior") < 1:
+		return "Для завала нужен воин в городе."
+	if wood < rules.barrier_wood:
+		return "Не хватает дерева для завала."
+	wood -= rules.barrier_wood
+	barrier = true
+	_note("Воины завалили тропу. Таран останется в лесу.")
 	return ""
 
 
 func _enemy_command(action: String) -> void:
 	match action:
+		"recruit", "oath", "sabotage":
+			_intrigue(action)
+		"brood", "hunt", "spread", "infect", "hex":
+			dangers.act(self, action)
 		"raise":
 			_power += rules.growth * rules.cover
 		"defile":
 			var cell := _targets[corruption.size() % _targets.size()]
 			if corruption.size() >= _targets.size():
-				cell += (castle_cell - cell).sign()
-			if cell not in corruption:
+				cell += (castle_cell - cell).sign() * Layout.DIV
+			if cell not in corruption and layout.terrain.has(cell):
 				corruption.append(cell)
-				_note("Туман у опушки усиливает набеги." if not ward else "Туман у опушки. Оберег держится.")
-		"raid":
-			if _power < rules.raid_threshold:
+				_note("Туман у опушки усиливает набеги." if prepared != "Некромант" else "Туман у опушки. Оберег держится.")
+		"raid", "conceal":
+			if _power + 0.0001 < rules.raid_threshold:
 				return
-			_power -= rules.raid_threshold
+			_power = maxf(0, _power - rules.raid_threshold)
+			if action == "conceal":
+				investigation.conceal()
+				return
 			_spawn_enemy(_targets[_patrol_index % _targets.size()], false)
 			_patrol_index += 1
+		"assault":
+			var plan := controller.forecast()
+			if plan.is_empty() or plan.tick != tick or _power + 0.0001 < 2 * rules.raid_threshold:
+				return
+			_power = maxf(0, _power - 2 * rules.raid_threshold)
+			var extras := {}
+			extras[plan.kind] = plan.power
+			if plan.kind == "ram" and barrier:
+				extras.barrier = plan.power
+			var origin := _targets[plan.site % _targets.size()]
+			_spawn_enemy(origin, false, extras)
 
 
-func _spawn_enemy(origin: Vector2i, ambush: bool) -> void:
-	if undead.spawn(origin, rules.group_damage, corruption.size() * rules.corruption_damage):
-		_note("Разведчик потревожил нежить!" if ambush else "Из леса вышла нежить.", ambush)
+func _spawn_enemy(origin: Vector2i, ambush: bool, extras: Dictionary = {}) -> void:
+	if studies.learned("seal"):
+		extras.counter = 14
+	if not undead.spawn(origin, rules.group_damage, corruption.size() * rules.corruption_damage, extras):
+		return
+	if extras.has("ram"):
+		_note("Завал задержал таран. Отряд идёт к воротам!" if barrier else "Из леса вышел отряд с тараном!", true)
+	elif extras.has("ritual"):
+		_note("Ритуал завершён. Туман несёт усиленный отряд!", true)
+	else:
+		_note("Засада! Отряд вышел из леса. Туман усилится позже." if ambush else "У опушки замечен отряд.", ambush)
 
 
 func _advance_enemies() -> void:
-	var defense: int = on_duty("warrior") * rules.buildings.barracks.defense
-	var stopped := undead.stopped
-	var damage := undead.advance(defense, ward, rules.ward_defense)
-	if damage > 0:
-		hp = maxi(0, hp - damage)
-		_note("Нежить у ворот! Замок потерял %d прочности." % damage)
-	elif undead.stopped > stopped:
-		_note("Стража остановила нежить.")
-
-
-func next_arrival_day() -> int:
-	var period: int = rules.arrival_days * rules.ticks_per_day
-	var next: int = tick - tick % period + period
-	return 1 + floori(float(next) / rules.ticks_per_day) if next < rules.days * rules.ticks_per_day else 0
-
-
-func arrival_blocker() -> String:
-	if population >= rules.population_limit:
-		return "Нет свободного жилья"
-	if hunger:
-		return "В городе голод"
-	var required := maxi(rules.arrival_reserve, rules.arrival_food)
-	if food < required:
-		return "Не хватает еды"
-	if population >= rules.population and income().x + 0.0001 < rules.ration:
-		return "Нужно больше фермеров"
-	return ""
-
-
-func _dawn() -> void:
-	if tick % rules.ticks_per_day != 0 or tick >= rules.days * rules.ticks_per_day:
-		return
-	if (day - 1) % rules.arrival_days == 0 and arrival_blocker().is_empty():
-		food -= rules.arrival_food
-		population += 1
-		arrivals += 1
-		_note("Прибыл свободный житель. На обустройство ушло %d еды." % rules.arrival_food, true)
-	var event := investigation.incident(rules)
-	if event.is_empty():
-		return
-	var lost_food := minf(food, event.food)
-	var lost_wood := minf(wood, event.wood)
-	food -= lost_food
-	wood -= lost_wood
-	_note("%s. Потери • %s еды, %s дерева." % [event.title, str(lost_food), str(lost_wood)], true)
-
-
-func _feed() -> void:
-	var change := income()
-	food = snappedf(food + change.x, 0.01)
-	wood = snappedf(wood + change.y, 0.01)
-	if food >= 0:
-		hunger = 0
-		return
-	food = 0
-	hunger += 1
-	if hunger < rules.hunger_grace:
-		_note("Голод! Поставьте фермеров на работу.")
-		return
-	hunger = 0
-	if available() == 0:
-		for role in ["warrior", "hunter", "lumberjack", "farmer"]:
-			if on_duty(role) > 0:
-				workers[role] -= 1
-				break
-		if available() == 0:
-			workers[expedition.role] -= 1
-			expedition.clear()
-	population -= 1
-	losses += 1
-	_note("Голод унёс жизнь жителя.", true)
+	var defense := on_duty("warrior") * guard_strength()
+	var shot: int = rules.tower_damage * (2 if studies.learned("pitch") else 1)
+	undead.advance(defense, prepared == "Некромант", rules, grid, towers(), shot)
+	for pivot in undead.broken:
+		var name: String = rules.buildings[buildings[pivot]].title
+		_erase(pivot)
+		_note("Пролом! Разрушено укрепление • " + name, true)
+	for unit in undead.resolved:
+		var damage := mini(hp, unit.power)
+		hp -= damage
+		var message := "У ворот! Замок потерял %d прочности." % damage if damage else "Отряд остановлен."
+		if damage == 0 and unit.power > 0:
+			message = "Отряд добрался до руин замка."
+		var detail := "Сила %d" % unit.base
+		for bonus in [["туман",unit.curse], ["таран",unit.ram], ["ритуал",unit.ritual]]:
+			if bonus[1]:
+				detail += " + %s %d" % bonus
+		for saving in [["завал",unit.barrier], ["подготовка",unit.counter], ["стены",unit.wall],
+				["башни",unit.tower], ["оберег",unit.ward], ["стража",unit.guard]]:
+			if saving[1]:
+				detail += " − %s %d" % saving
+		_note(message, false, detail + " = %d" % unit.power)
+		if damage >= 30:
+			people.morale(-2)
 
 
 func step() -> void:
@@ -381,27 +355,35 @@ func step() -> void:
 	alerts.clear()
 	tick += 1
 	_feed()
+	_health()
+	_advance_study()
 	_advance_enemies()
-	_advance_scout()
+	if hp > 0 and population > 0:
+		_advance_scout()
 	if hp > 0 and population > 0:
 		_dawn()
-		if tick < rules.days * rules.ticks_per_day:
-			for command in controller.commands(tick, _power, rules):
+		if tick < end_tick:
+			var can_conceal := investigation.last_intel >= 0 and investigation.can_conceal()
+			for command in controller.commands(tick, _power, rules, can_conceal):
 				_enemy_command(command)
+		_advance_watch()
+	# Проверяем большинство после проверки жителей, а победу — после урона.
+	panic = panic + 1 if people.average() < 20 else 0
 	if hp <= 0 or population <= 0:
 		result = "loss"
 		_note("Замок пал." if hp == 0 else "В городе не осталось жителей.")
-	elif tick >= rules.days * rules.ticks_per_day:
+	elif watch.converts >= watch.majority(population):
+		result = "loss"
+		_note("Культ подчинил большинство жителей.")
+	elif panic >= rules.panic_ticks:
+		result = "loss"
+		_note("Из-за паники жители покинули город.")
+	elif tick >= end_tick:
 		result = "win"
 		_note("Город выстоял!")
 
 
-func _note(message: String, important := false) -> void:
-	# В один такт могут совпасть отчёт, приём поселенца, происшествие и туман.
-	if important:
-		alerts.append(message)
-	log.push_front(message)
-	journal.push_front("День %d   ·   %s" % [day, message])
-	if log.size() > 30:
-		log.pop_back()
-		journal.pop_back()
+func debrief(index: int, detail := false) -> String:
+	if result.is_empty() or index < 0 or index >= investigation.reports.size():
+		return ""
+	return investigation.review(index, detail)

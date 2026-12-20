@@ -3,9 +3,9 @@
 [ext_resource type="Theme" path="res://ui/frontier.tres" id="1_frontier"]
 
 [node name="End" type="Panel"]
-custom_minimum_size = Vector2(750, 386)
+custom_minimum_size = Vector2(750, 494)
 offset_right = 750
-offset_bottom = 386
+offset_bottom = 494
 theme = ExtResource("1_frontier")
 texture_filter = 1
 theme_type_variation = &"AccentPanel"
@@ -62,14 +62,65 @@ theme_override_font_sizes/font_size = 18
 text = "Остановлено  0 / 0    •    Улик  0    •    Потерь  0    •    Прибыло  0"
 vertical_alignment = 1
 
-[node name="Restart" type="Button" parent="."]
+[node name="Seed" type="Label" parent="."]
 offset_left = 35
-offset_top = 288
+offset_top = 236
 offset_right = 715
-offset_bottom = 346
+offset_bottom = 267
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+text = "Номер партии"
+
+[node name="History" type="Button" parent="."]
+offset_left = 35
+offset_top = 321
+offset_right = 363
+offset_bottom = 371
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Посмотреть летопись  •  J"
+metadata/action = "journal"
+
+[node name="Replay" type="Button" parent="."]
+offset_left = 35
+offset_top = 390
+offset_right = 363
+offset_bottom = 449
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 19
+text = "Повторить условия"
+metadata/action = "replay"
+
+[node name="Restart" type="Button" parent="."]
+offset_left = 387
+offset_top = 390
+offset_right = 715
+offset_bottom = 449
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_type_variation = &"ActionButton"
 theme_override_font_sizes/font_size = 20
 text = "Новая партия"
 metadata/action = "restart"
+
+[node name="Debrief" type="Button" parent="."]
+offset_left = 387
+offset_top = 321
+offset_right = 715
+offset_bottom = 371
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "Разбор улик   •   E"
+metadata/action = "dossier"
+
+[node name="Evidence" type="Label" parent="."]
+offset_left = 35
+offset_top = 269
+offset_right = 716
+offset_bottom = 307
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9608, 0.8039, 0.4784, 1)
+theme_override_font_sizes/font_size = 17
+text = "Улики"

@@ -1,76 +1,212 @@
-[gd_resource type="Resource" load_steps=7 format=3]
+[gd_resource type="Resource" load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://data/rules.gd" id="1"]
 [ext_resource type="Script" path="res://data/building_balance.gd" id="2"]
 
-[sub_resource type="Resource" id="Farm"]
+[sub_resource type="Resource" id="farm"]
 script = ExtResource("2")
 title = "Ферма"
 wood = 20
-food = 0
+size = 3
 role = "farmer"
 profession = "Фермеры"
-slots = 2
-yield_food = 2.8
+slots = 3
+scout_name = "Фермер"
+description = "Базовый сбор одного фермера — 2,8 еды за такт. Настроение и опыт меняют урожай."
+yield_food = 2.80
+scouting = 1.75
+death_chance = 0.03
 
-[sub_resource type="Resource" id="Lodge"]
+[sub_resource type="Resource" id="lodge"]
 script = ExtResource("2")
 title = "Домик лесоруба"
 wood = 15
 food = 5
+size = 2
 role = "lumberjack"
 profession = "Лесорубы"
 slots = 2
-yield_wood = 2.2
-scouting = 1.5
 scout_name = "Лесоруб"
+description = "Один лесоруб приносит 2,75 дерева за такт."
+yield_wood = 2.20
+scouting = 1.65
 
-[sub_resource type="Resource" id="Barracks"]
+[sub_resource type="Resource" id="barracks"]
 script = ExtResource("2")
 title = "Казарма"
 wood = 30
 food = 10
+size = 3
 role = "warrior"
 profession = "Воины"
 slots = 3
-defense = 8
-scouting = 2.0
-death_chance = 0.10
 scout_name = "Воин"
+description = "Воины защищают ворота, выходят в дозор и ставят завал. При натиске Роя они делят огонь между отрядами."
+defense = 8
+scouting = 2.10
+death_chance = 0.08
 
-[sub_resource type="Resource" id="HuntingLodge"]
+[sub_resource type="Resource" id="hunting_lodge"]
 script = ExtResource("2")
 title = "Охотничий домик"
 wood = 18
 food = 4
+size = 2
 role = "hunter"
 profession = "Охотники"
 slots = 2
-scouting = 3.5
-death_chance = 0.06
 scout_name = "Охотник"
+description = "Охотник знает тропы. Пока он в городе, другие быстрее идут через лес."
+scouting = 3.40
+death_chance = 0.04
+
+[sub_resource type="Resource" id="house"]
+script = ExtResource("2")
+title = "Жилой дом"
+wood = 18
+food = 2
+size = 2
+description = "Ещё 3 места для поселенцев. Новому жителю нужен ежедневный рацион."
+
+[sub_resource type="Resource" id="storage"]
+script = ExtResource("2")
+title = "Склад"
+wood = 22
+size = 3
+description = "Спасает 60% запасов при происшествиях, диверсиях и порче."
+
+[sub_resource type="Resource" id="forge"]
+script = ExtResource("2")
+title = "Кузница"
+wood = 28
+food = 5
+size = 3
+role = "smith"
+profession = "Кузнецы"
+slots = 1
+scout_name = "Кузнец"
+description = "На рассвете кузнец тратит 3 дерева на оружие. Воины получают +3 к защите на день."
+scouting = 1.70
+death_chance = 0.04
+
+[sub_resource type="Resource" id="chapel"]
+script = ExtResource("2")
+title = "Часовня"
+wood = 23
+food = 4
+size = 2
+role = "priest"
+profession = "Служители"
+slots = 1
+scout_name = "Служитель"
+description = "Служитель поднимает дух горожан и ослабляет проклятия."
+scouting = 2.00
+death_chance = 0.03
+
+[sub_resource type="Resource" id="infirmary"]
+script = ExtResource("2")
+title = "Лазарет"
+wood = 25
+food = 5
+size = 3
+role = "medic"
+profession = "Лекари"
+slots = 2
+scout_name = "Лекарь"
+description = "Каждый лекарь лечит одного заболевшего или раненого за день."
+scouting = 1.90
+death_chance = 0.03
+
+[sub_resource type="Resource" id="tower"]
+script = ExtResource("2")
+title = "Сторожевая башня"
+wood = 24
+food = 2
+size = 2
+role = "archer"
+profession = "Стрелки"
+slots = 1
+scout_name = "Стрелок"
+description = "Стрелок замечает налёт заранее и обстреливает отряды в радиусе башни."
+scouting = 2.40
+death_chance = 0.05
+
+[sub_resource type="Resource" id="library"]
+script = ExtResource("2")
+title = "Библиотека"
+wood = 26
+food = 3
+size = 3
+role = "scholar"
+profession = "Учёные"
+slots = 1
+scout_name = "Учёный"
+description = "Учёный изучает технологии или проверяет выбранную улику."
+scouting = 1.80
+death_chance = 0.03
+
+[sub_resource type="Resource" id="tavern"]
+script = ExtResource("2")
+title = "Трактир"
+wood = 20
+food = 6
+size = 2
+role = "host"
+profession = "Трактирщики"
+slots = 1
+scout_name = "Трактирщик"
+description = "Трактирщик помогает уставшим. Можно позвать поселенца, рискуя впустить сторонника Культа."
+scouting = 1.80
+death_chance = 0.03
+
+[sub_resource type="Resource" id="wall"]
+script = ExtResource("2")
+title = "Стена"
+wood = 3
+size = 1
+description = "Сдерживает отряды. Проведите мышью вдоль ряда. Оставьте проход для разведки."
+durability = 38
+
+[sub_resource type="Resource" id="gate"]
+script = ExtResource("2")
+title = "Ворота"
+wood = 6
+size = 1
+description = "Пропускают жителей и задерживают нападающих. Можно заменить секцию стены."
+durability = 28
 
 [resource]
 script = ExtResource("1")
-grid_size = 16
+grid_size = 48
 radius = 3
-tick_seconds = 2.0
+tick_seconds = 3.0
 ticks_per_day = 5
-days = 12
-starting_food = 45
-starting_wood = 65
-population = 6
+days = 20
+starting_food = 72
+starting_wood = 112
+population = 8
 castle_hp = 300
 buildings = {
-"farm": SubResource("Farm"),
-"lodge": SubResource("Lodge"),
-"barracks": SubResource("Barracks"),
-"hunting_lodge": SubResource("HuntingLodge")
+"farm": SubResource("farm"),
+"lodge": SubResource("lodge"),
+"barracks": SubResource("barracks"),
+"hunting_lodge": SubResource("hunting_lodge"),
+"house": SubResource("house"),
+"storage": SubResource("storage"),
+"forge": SubResource("forge"),
+"chapel": SubResource("chapel"),
+"infirmary": SubResource("infirmary"),
+"tower": SubResource("tower"),
+"library": SubResource("library"),
+"tavern": SubResource("tavern"),
+"wall": SubResource("wall"),
+"gate": SubResource("gate")
 }
 ration = 0.8
 hunger_grace = 3
-repair_cost = 18
-repair_hp = 45
+repair_cost = 22
+repair_hp = 35
+repair_days = 2
 salvage_rate = 0.4
 timber_bonus = 1.25
 forest_cost = 1.5
@@ -78,10 +214,11 @@ cover = 1.25
 scout_food = 3
 trail_cost = 1.0
 arrival_days = 2
-population_limit = 9
+population_limit = 18
+housing = 9
 arrival_reserve = 15
 arrival_food = 5
-incident_chance = 0.45
+incident_chance = 0.35
 incidents = Array[Dictionary]([{
 "title": "Разорённый амбар",
 "description": "Семейство кабанов вышло к амбару. На заборе осталась щетина.",
@@ -95,30 +232,31 @@ incidents = Array[Dictionary]([{
 "description": "Паводок смыл припасы. Следы оставили жители соседнего села.",
 "food": 3, "wood": 3
 }])
-hypotheses = PackedStringArray("Культ", "Хищник", "Некромант", "Заражение")
-clues = Array[Dictionary]([{
-"title": "Увядшая хвоя и туман",
-"description": "В тумане на опушке хвоя почернела за одну ночь.",
-"candidates": ["Культ", "Некромант", "Заражение"]
-}, {
-"title": "Разрытые могилы",
-"description": "На старом погосте нет тел. Землю разрыли изнутри.",
-"candidates": ["Культ", "Некромант", "Хищник"]
-}, {
-"title": "Пропавший патруль",
-"description": "У брода остались целые доспехи. Ни следа крови.",
-"candidates": ["Некромант", "Заражение"]
-}, {
-"title": "Руны костяного алтаря",
-"description": "За оврагом идёт ритуал. Знаки на костях пульсируют.",
-"candidates": ["Культ", "Некромант"]
-}])
+hypotheses = PackedStringArray("Некромант", "Культ", "Хищник", "Заражение", "Рой", "Ведьма")
 growth = 1.6
 raid_threshold = 8.0
 group_damage = 25
 grace_ticks = 4
 discovery_chance = 0.55
+ambush_ticks = 2
 corruption_interval = 5
-corruption_damage = 5
+corruption_damage = 6
 ward_wood = 24
-ward_defense = 10
+ward_defense = 4
+early_wave = 6
+late_wave = 12
+ram_power = 145
+ritual_power = 185
+barrier_wood = 16
+ward_per_fog = 2
+patrol_ticks = 4
+patrol_food = 5
+inspection_ticks = 4
+inspection_wood = 12
+watch_interval = 9
+cult_start = 12
+meeting_gap = 7
+mass_meeting = 5
+sabotage_food = 7
+sabotage_wood = 12
+crackdown_wood = 24

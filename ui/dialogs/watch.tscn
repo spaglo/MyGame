@@ -1,0 +1,184 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://ui/dialogs/watch.gd" id="1_script"]
+[ext_resource type="Theme" path="res://ui/frontier.tres" id="2_theme"]
+[ext_resource type="Texture2D" path="res://art/icons/crest.png" id="3_crest"]
+
+[node name="Watch" type="Panel"]
+custom_minimum_size = Vector2(790, 622)
+offset_right = 790
+offset_bottom = 622
+theme = ExtResource("2_theme")
+theme_type_variation = &"AccentPanel"
+texture_filter = 1
+script = ExtResource("1_script")
+
+[node name="Badge" type="TextureRect" parent="."]
+offset_left = 30
+offset_top = 18
+offset_right = 79
+offset_bottom = 67
+mouse_filter = 2
+texture = ExtResource("3_crest")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="."]
+offset_left = 92
+offset_top = 12
+offset_right = 650
+offset_bottom = 67
+theme_type_variation = &"DisplayLabel"
+theme_override_colors/font_color = Color(0.9608, 0.8039, 0.4784, 1)
+theme_override_font_sizes/font_size = 34
+text = "Городской дозор"
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="."]
+offset_left = 716
+offset_top = 22
+offset_right = 758
+offset_bottom = 64
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+text = "×"
+metadata/action = "cancel"
+
+[node name="Rule" type="ColorRect" parent="."]
+offset_left = 33
+offset_top = 77
+offset_right = 757
+offset_bottom = 78
+color = Color(0.3216, 0.3922, 0.3608, 1)
+
+[node name="Influence" type="Label" parent="."]
+offset_left = 35
+offset_top = 93
+offset_right = 480
+offset_bottom = 133
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 25
+text = "Под влиянием 0 из 6"
+vertical_alignment = 1
+
+[node name="Limit" type="Label" parent="."]
+offset_left = 438
+offset_top = 93
+offset_right = 755
+offset_bottom = 133
+theme_override_colors/font_color = Color(1, 0.65, 0.52, 1)
+text = "Поражение при 4 клятвах"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="People" type="HBoxContainer" parent="."]
+offset_left = 35
+offset_top = 143
+offset_right = 755
+offset_bottom = 159
+theme_override_constants/separation = 6
+
+[node name="Report" type="Panel" parent="."]
+offset_left = 35
+offset_top = 184
+offset_right = 755
+offset_bottom = 267
+theme_type_variation = &"QuestPanel"
+
+[node name="Next" type="Label" parent="Report"]
+offset_left = 18
+offset_top = 10
+offset_right = 704
+offset_bottom = 41
+theme_override_colors/font_color = Color(0.9608, 0.8039, 0.4784, 1)
+theme_override_font_sizes/font_size = 19
+text = "Пока нет донесений"
+vertical_alignment = 1
+
+[node name="Hint" type="Label" parent="Report"]
+offset_left = 18
+offset_top = 43
+offset_right = 704
+offset_bottom = 74
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+theme_override_font_sizes/font_size = 16
+text = "Отправьте разведчика для проверки следов."
+vertical_alignment = 1
+
+[node name="PatrolTitle" type="Label" parent="."]
+offset_left = 35
+offset_top = 284
+offset_right = 380
+offset_bottom = 328
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 23
+text = "Патруль на улицах"
+vertical_alignment = 1
+
+[node name="CheckTitle" type="Label" parent="."]
+offset_left = 410
+offset_top = 284
+offset_right = 755
+offset_bottom = 328
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 23
+text = "Проверка жителей"
+vertical_alignment = 1
+
+[node name="PatrolInfo" type="Label" parent="."]
+offset_left = 35
+offset_top = 331
+offset_right = 380
+offset_bottom = 412
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+text = "Воин покинет ворота и пресечёт\nодну диверсию или вербовку."
+
+[node name="CheckInfo" type="Label" parent="."]
+offset_left = 410
+offset_top = 331
+offset_right = 755
+offset_bottom = 412
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
+text = "Охотник или воин найдёт одного\nзавербованного и снимет клятву."
+
+[node name="Patrol" type="Button" parent="."]
+offset_left = 35
+offset_top = 418
+offset_right = 380
+offset_bottom = 473
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Выслать патруль"
+metadata/action = "patrol"
+
+[node name="Inspect" type="Button" parent="."]
+offset_left = 410
+offset_top = 418
+offset_right = 755
+offset_bottom = 473
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Проверить"
+metadata/action = "inspect"
+
+[node name="Status" type="Label" parent="."]
+offset_left = 35
+offset_top = 493
+offset_right = 755
+offset_bottom = 524
+theme_override_font_sizes/font_size = 16
+text = "Можно отдать один приказ"
+vertical_alignment = 1
+
+[node name="Dossier" type="Button" parent="."]
+offset_left = 35
+offset_top = 542
+offset_right = 755
+offset_bottom = 592
+focus_mode = 0
+mouse_default_cursor_shape = 2
+text = "Досье угроз"
+metadata/action = "dossier"

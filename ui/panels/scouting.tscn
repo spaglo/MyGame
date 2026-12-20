@@ -24,14 +24,14 @@ text = "Разведка"
 vertical_alignment = 1
 
 [node name="Found" type="Label" parent="."]
-offset_left = 178
+offset_left = 158
 offset_top = 11
 offset_right = 302
 offset_bottom = 38
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
 theme_override_font_sizes/font_size = 16
-text = "Улики  0 / 4"
+text = "Улики  0"
 horizontal_alignment = 2
 vertical_alignment = 1
 
@@ -39,71 +39,50 @@ vertical_alignment = 1
 offset_left = 17
 offset_top = 48
 offset_right = 307
-offset_bottom = 93
+offset_bottom = 91
 focus_mode = 0
 mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 18
-text = "Досье угроз"
+theme_override_font_sizes/font_size = 17
+text = "Досье угроз   •   E"
 metadata/action = "dossier"
 
 [node name="Book" type="TextureRect" parent="Dossier"]
-offset_left = 17
-offset_top = 6
-offset_right = 49
-offset_bottom = 38
+offset_left = 12
+offset_top = 8
+offset_right = 40
+offset_bottom = 36
 mouse_filter = 2
 texture = ExtResource("2_book")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Dispatch" type="Label" parent="."]
+[node name="Expedition" type="Button" parent="."]
 offset_left = 17
-offset_top = 95
+offset_top = 99
 offset_right = 307
-offset_bottom = 129
+offset_bottom = 144
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_type_variation = &"ActionButton"
+theme_override_font_sizes/font_size = 17
+text = "Вылазка   •   Tab"
+metadata/action = "expedition"
+
+[node name="Dispatch" type="Label" parent="."]
+offset_left = 10
+offset_top = 152
+offset_right = 314
+offset_bottom = 195
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
-theme_override_font_sizes/font_size = 15
-text = "В лес за 3 еды  •  риск гибели"
+theme_override_font_sizes/font_size = 16
+text = "Выберите место поисков"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Warrior" type="Button" parent="."]
-offset_left = 17
-offset_top = 131
-offset_right = 109
-offset_bottom = 194
-focus_mode = 0
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 15
-text = "Воин"
-metadata/action = "scout_warrior"
-
-[node name="Hunter" type="Button" parent="."]
-offset_left = 116
-offset_top = 131
-offset_right = 208
-offset_bottom = 194
-focus_mode = 0
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 15
-text = "Охотник"
-metadata/action = "scout_hunter"
-
-[node name="Lumberjack" type="Button" parent="."]
-offset_left = 215
-offset_top = 131
-offset_right = 307
-offset_bottom = 194
-focus_mode = 0
-mouse_default_cursor_shape = 2
-theme_override_font_sizes/font_size = 15
-text = "Лесоруб"
-metadata/action = "scout_lumberjack"
-
 [node name="Trip" type="ProgressBar" parent="."]
 offset_left = 17
-offset_top = 131
+offset_top = 153
 offset_right = 307
 offset_bottom = 194
 mouse_filter = 2

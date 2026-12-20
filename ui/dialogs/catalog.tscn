@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://ui/dialogs/catalog.gd" id="1_dialog"]
+
+[node name="Catalog" type="Panel"]
+custom_minimum_size = Vector2(1200, 736)
+theme_type_variation = &"AccentPanel"
+script = ExtResource("1_dialog")

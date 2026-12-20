@@ -29,17 +29,16 @@ theme_override_font_sizes/font_size = 25
 text = "Строительство"
 vertical_alignment = 1
 
-[node name="Instructions" type="Label" parent="."]
-offset_left = 355
-offset_top = 13
-offset_right = 657
-offset_bottom = 39
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
-theme_override_font_sizes/font_size = 15
-text = "Выберите здание, затем клетку"
-horizontal_alignment = 2
-vertical_alignment = 1
+[node name="Catalog" type="Button" parent="."]
+offset_left = 411
+offset_top = 7
+offset_right = 662
+offset_bottom = 42
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 16
+text = "Все постройки   •   B"
+metadata/action = "catalog"
 
 [node name="Farm" type="Button" parent="."]
 offset_left = 15
@@ -198,7 +197,7 @@ focus_mode = 0
 mouse_default_cursor_shape = 2
 metadata/action = "build_barracks"
 toggle_mode = true
-tooltip_text = "Воины встречают нежить на подступах к замку."
+tooltip_text = "Воины охраняют ворота, патрулируют город и ходят в разведку."
 
 [node name="Art" type="TextureRect" parent="Barracks"]
 offset_left = 34

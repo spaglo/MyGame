@@ -12,3 +12,6 @@ extends Resource
 @export var scouting: float
 @export_range(0.0, 1.0, 0.01) var death_chance: float
 @export var scout_name: String
+@export_range(1, 3) var size := 1
+@export_multiline var description := ""
+@export var durability := 0

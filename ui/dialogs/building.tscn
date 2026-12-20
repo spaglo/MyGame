@@ -4,9 +4,9 @@
 [ext_resource type="Texture2D" path="res://art/buildings/castle.png" id="2_castle"]
 
 [node name="Building" type="Panel"]
-custom_minimum_size = Vector2(750, 386)
+custom_minimum_size = Vector2(750, 430)
 offset_right = 750
-offset_bottom = 386
+offset_bottom = 430
 theme = ExtResource("1_frontier")
 texture_filter = 1
 theme_type_variation = &"AccentPanel"
@@ -75,9 +75,10 @@ vertical_alignment = 1
 
 [node name="Detail" type="Label" parent="."]
 offset_left = 239
-offset_top = 190
+offset_top = 181
 offset_right = 714
-offset_bottom = 217
+offset_bottom = 263
+autowrap_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.7059, 0.7843, 0.7412, 1)
 theme_override_font_sizes/font_size = 16
@@ -85,10 +86,10 @@ text = "Ремонт раз в день. Очагов тумана • 0"
 vertical_alignment = 1
 
 [node name="Repair" type="Button" parent="."]
-offset_left = 239
-offset_top = 276
-offset_right = 714
-offset_bottom = 332
+offset_left = 35
+offset_top = 346
+offset_right = 715
+offset_bottom = 400
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme_type_variation = &"ActionButton"
@@ -96,12 +97,69 @@ text = "Ремонт +45  •  18 дерева"
 metadata/action = "repair"
 
 [node name="Demolish" type="Button" parent="."]
-offset_left = 239
-offset_top = 276
-offset_right = 714
-offset_bottom = 332
+offset_left = 35
+offset_top = 346
+offset_right = 715
+offset_bottom = 400
 focus_mode = 0
 mouse_default_cursor_shape = 2
 text = "Разобрать"
 metadata/action = "demolish"
+visible = false
+
+[node name="Staff" type="Button" parent="."]
+offset_left = 35
+offset_top = 282
+offset_right = 295
+offset_bottom = 332
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "Жители   •   R"
+metadata/action = "staff"
+
+[node name="Fire" type="Button" parent="."]
+offset_left = 304
+offset_top = 282
+offset_right = 363
+offset_bottom = 332
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 21
+text = "−"
+metadata/action = "fire"
+
+[node name="Hire" type="Button" parent="."]
+offset_left = 372
+offset_top = 282
+offset_right = 431
+offset_bottom = 332
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 21
+text = "+"
+metadata/action = "hire"
+
+[node name="Context" type="Button" parent="."]
+offset_left = 440
+offset_top = 282
+offset_right = 715
+offset_bottom = 332
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "В меню"
+metadata/action = "context"
+
+
+[node name="Reinforce" type="Button" parent="."]
+offset_left = 35
+offset_top = 282
+offset_right = 431
+offset_bottom = 332
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 17
+text = "Укрепить +30"
+metadata/action = "reinforce"
 visible = false

@@ -1,15 +1,22 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource path="res://main.gd" type="Script" id="1"]
 [ext_resource path="res://world/forest.tscn" type="PackedScene" id="2"]
 [ext_resource path="res://ui/hud.tscn" type="PackedScene" id="3"]
 [ext_resource path="res://data/building_balance.tres" type="Resource" id="4"]
 [ext_resource path="res://data/necromancer.tres" type="Resource" id="5"]
+[ext_resource path="res://data/cult.tres" type="Resource" id="6"]
+[ext_resource path="res://data/predator.tres" type="Resource" id="7"]
+[ext_resource path="res://data/plague.tres" type="Resource" id="8"]
+[ext_resource path="res://data/swarm.tres" type="Resource" id="9"]
+[ext_resource path="res://data/witch.tres" type="Resource" id="10"]
 
 [node name="Frontier" type="Node"]
 script = ExtResource("1")
 rules = ExtResource("4")
 enemy_controller = ExtResource("5")
+alternative_controller = ExtResource("6")
+other_controllers = {"predator": ExtResource("7"), "plague": ExtResource("8"), "swarm": ExtResource("9"), "witch": ExtResource("10")}
 
 [node name="Forest" parent="." instance=ExtResource("2")]
 position = Vector2(688, 140)
